@@ -1,0 +1,345 @@
+{
+  "ts": "2026-12-02T14:32:04.966Z",
+  "base": "http://localhost:4174",
+  "pass": 48,
+  "fail": 0,
+  "results": [
+    {
+      "id": "S1",
+      "name": "Owner login",
+      "ok": true,
+      "ms": 974,
+      "detail": "ok"
+    },
+    {
+      "id": "U1",
+      "name": "Design System module renders with 12 sections and the live studio",
+      "ok": true,
+      "ms": 782,
+      "detail": "12 nav items · 17 skins"
+    },
+    {
+      "id": "U2",
+      "name": "Palette-derived skin applies runtime vars (Ocean) and persists in localStorage",
+      "ok": true,
+      "ms": 472,
+      "detail": "primary 96 165 250 → 79 195 247"
+    },
+    {
+      "id": "U3",
+      "name": "UI tokens: density, radius, table grid, button shape change live vars + data attributes",
+      "ok": true,
+      "ms": 3797,
+      "detail": "tap 36px→30px · radius 8px→17.6px · grid=excel · pill buttons"
+    },
+    {
+      "id": "U4",
+      "name": "Thin low-contrast scrollbars (6px, expand to 10px on hover) via tokens",
+      "ok": true,
+      "ms": 128,
+      "detail": "6px → 10px on hover · scrollbar-width thin"
+    },
+    {
+      "id": "U5",
+      "name": "Activity edge is a single-hue glow (no gradient / rainbow border)",
+      "ok": true,
+      "ms": 439,
+      "detail": "bg=none · shadow glow · anim=hbc-glow"
+    },
+    {
+      "id": "U6",
+      "name": "One focus system: inputs get border+ring (no outline), buttons get a 2px focus-visible ring",
+      "ok": true,
+      "ms": 670,
+      "detail": "input ring rgba(79, 195, 247, 0.22) 0px 0px 0… · button focus-visible outline 2px"
+    },
+    {
+      "id": "U7",
+      "name": "Tooltip appears on hover (portal, role=tooltip) and hides on leave",
+      "ok": true,
+      "ms": 1208,
+      "detail": "Tooltips appear after 350 ms on hover or keyboard "
+    },
+    {
+      "id": "U8",
+      "name": "Confirm dialog: Esc cancels, confirm resolves, destructive type-to-confirm gates the button",
+      "ok": true,
+      "ms": 3115,
+      "detail": "cancel · confirm · type-to-confirm gate OK"
+    },
+    {
+      "id": "U9",
+      "name": "Context menu on right-click with keyboard navigation; Esc closes",
+      "ok": true,
+      "ms": 546,
+      "detail": "3 items · arrow → \"Duplicate\""
+    },
+    {
+      "id": "U10",
+      "name": "Windowed modal: drag title, maximize/restore, minimize to tray, restore, close",
+      "ok": true,
+      "ms": 2706,
+      "detail": "dragged 120px · maximized 1424px wide · minimized+restored"
+    },
+    {
+      "id": "U11",
+      "name": "Drawer: edge drag resizes (persisted), maximize toggles full width",
+      "ok": true,
+      "ms": 1774,
+      "detail": "600 → 781 → max 1416"
+    },
+    {
+      "id": "U12",
+      "name": "Custom skin builder saves a skin from two palettes and activates it",
+      "ok": true,
+      "ms": 1242,
+      "detail": "custom:haseeb-teal"
+    },
+    {
+      "id": "U13",
+      "name": "Contrast matrix: every skin passes text-on-surface ≥ 4.5 in both modes (computed)",
+      "ok": true,
+      "ms": 367,
+      "detail": "all skins pass every pair (text 4.5 · buttons 4.5 · semantic 3)"
+    },
+    {
+      "id": "U14",
+      "name": "Light mode + Cloud skin: live text/surface contrast ≥ 7 (AAA)",
+      "ok": true,
+      "ms": 2024,
+      "detail": "text 16.5:1 · muted 6.9:1"
+    },
+    {
+      "id": "U15",
+      "name": "Owner lock: lock skin → Cashier cannot change it from the palette; unlock restores",
+      "ok": true,
+      "ms": 5026,
+      "detail": "locked: cashier stays core-slate · unlocked: owner → ocean"
+    },
+    {
+      "id": "U16",
+      "name": "Power Panel: Shells & skins shows the studio (appearance) and Animations shows motion only",
+      "ok": true,
+      "ms": 1862,
+      "detail": "5 tokens in theme section · motion isolated"
+    },
+    {
+      "id": "U17",
+      "name": "Async states + Section pattern render (loading skeleton, empty guidance, error retry)",
+      "ok": true,
+      "ms": 738,
+      "detail": "loading · empty · error · retry → ready"
+    },
+    {
+      "id": "U18",
+      "name": "Item 360° hides empty fields (no \"—\" placeholders in definition lists)",
+      "ok": true,
+      "ms": 2085,
+      "detail": "0 empty rows · 4 header controls"
+    },
+    {
+      "id": "U19",
+      "name": "Theme persists across reload (skin, tokens) and first paint mirrors localStorage",
+      "ok": true,
+      "ms": 2801,
+      "detail": "after reload skin=forest density=comfortable"
+    },
+    {
+      "id": "U21",
+      "name": "Top-bar branch switcher is a custom listbox (keyboard: open, arrow, Enter) — no native <select> left in the shell",
+      "ok": true,
+      "ms": 1356,
+      "detail": "3 branches · main → wh · native selects in shell: 0"
+    },
+    {
+      "id": "U22",
+      "name": "Product form: line / category / brand are searchable master selects with inline \"Add\" (audited, instant)",
+      "ok": true,
+      "ms": 2501,
+      "detail": "123 options before · inline add → selected"
+    },
+    {
+      "id": "U23",
+      "name": "Customer form: city picker has 90+ Pakistani cities with type-ahead; recent selection floats to the top",
+      "ok": true,
+      "ms": 1993,
+      "detail": "149 options · recent first: Lahore"
+    },
+    {
+      "id": "U24",
+      "name": "Power Panel → Master data: add, rename, disable a city; counts and rows update live",
+      "ok": true,
+      "ms": 1825,
+      "detail": "added → renamed → disabled"
+    },
+    {
+      "id": "U25",
+      "name": "Destructive settings actions open a confirmation dialog with type-to-confirm; cancel changes nothing",
+      "ok": true,
+      "ms": 670,
+      "detail": "dialog · OK disabled until RESEED typed · cancel closes"
+    },
+    {
+      "id": "U26",
+      "name": "SKU titles beside codes in the movements ledger (RAW-07 §5)",
+      "ok": true,
+      "ms": 947,
+      "detail": "FL00067FLAMINGO COLOR MIRACLE 410ML"
+    },
+    {
+      "id": "U27",
+      "name": "Table: drag column edge resizes; width persists after reload",
+      "ok": true,
+      "ms": 3222,
+      "detail": "400 → 280 px · persisted 280"
+    },
+    {
+      "id": "U28",
+      "name": "Table: double-click the edge auto-fits the column to its content",
+      "ok": true,
+      "ms": 865,
+      "detail": "280 → 539 px"
+    },
+    {
+      "id": "U29",
+      "name": "Table: drag a header onto another reorders columns (persisted order)",
+      "ok": true,
+      "ms": 828,
+      "detail": "name moved before barcode (both headers on screen at 1366 px after auto-fit; off-screen headers need the grid scrolled first)"
+    },
+    {
+      "id": "U30",
+      "name": "Table: advanced per-column filter (select) narrows rows and shows a removable chip",
+      "ok": true,
+      "ms": 1807,
+      "detail": "445 → 25 rows · chip “Status” · removed → 445"
+    },
+    {
+      "id": "U31",
+      "name": "Table: group by column via header right-click; group rows with counts; footer totals row (Σ)",
+      "ok": true,
+      "ms": 1339,
+      "detail": "24+ groups visible · footer: 445 rows Σ 24,307 avg Rs 1,161 "
+    },
+    {
+      "id": "U32",
+      "name": "Table: keyboard navigation (↑↓ active row, Space selects → bulk bar with Σ totals, Esc clears)",
+      "ok": true,
+      "ms": 801,
+      "detail": "active row 3 · selected via Space · 1 Σ chips · Esc cleared"
+    },
+    {
+      "id": "U33",
+      "name": "Table options: wrap text, Excel grid, card layout toggle; saved view captures everything",
+      "ok": true,
+      "ms": 4766,
+      "detail": "excel grid · 437 wrapped cells · 28 cards · view saved"
+    },
+    {
+      "id": "U34",
+      "name": "Rail: icons mode shows a hover flyout; hidden mode leaves a 3px edge that reveals the rail; pin restores it",
+      "ok": true,
+      "ms": 2197,
+      "detail": "icons 60px + flyout · hidden + edge reveal · pinned back"
+    },
+    {
+      "id": "U35",
+      "name": "Rail: group chevron collapses / expands a group",
+      "ok": true,
+      "ms": 409,
+      "detail": "Sales group collapsed and expanded"
+    },
+    {
+      "id": "U36",
+      "name": "Tabs: colour groups, close-all, reopen closed (Ctrl+Shift+T), overflow arrows with many tabs",
+      "ok": true,
+      "ms": 4335,
+      "detail": "colour=success · overflow arrows · close all → 1 · reopen → 2"
+    },
+    {
+      "id": "U37",
+      "name": "Breadcrumbs: module › record › open drawer",
+      "ok": true,
+      "ms": 1313,
+      "detail": "Daily › Products & Stock › SKU › FL00000 › Item 360° › FL00000"
+    },
+    {
+      "id": "U38",
+      "name": "Top bar: 9-dot app switcher opens any module; full-screen toggle present and wired",
+      "ok": true,
+      "ms": 1121,
+      "detail": "25 apps · finance opened · fullscreen entered"
+    },
+    {
+      "id": "U39",
+      "name": "Notification centre: grouped by type, collapsible, \"+n\" stacks, per-item snooze removes it from list and bell count",
+      "ok": true,
+      "ms": 1674,
+      "detail": "5 groups · collapse works · snooze: unread 17 → 16"
+    },
+    {
+      "id": "U41",
+      "name": "Dashboard: empty blocks collapse to one \"All clear\" line (policy) and expand on demand",
+      "ok": true,
+      "ms": 920,
+      "detail": "0 all-clear blocks: "
+    },
+    {
+      "id": "U42",
+      "name": "KPI quick view opens a windowed modal listing the records behind the number",
+      "ok": true,
+      "ms": 508,
+      "detail": "Today's invoices · 4"
+    },
+    {
+      "id": "U43",
+      "name": "Validation summary lists issues and focuses the field on click; disappears when fixed",
+      "ok": true,
+      "ms": 1284,
+      "detail": "required → focus → warning after fix"
+    },
+    {
+      "id": "U44",
+      "name": "Guided tour: spotlight steps with Next/Done; user menu \"Show me around\"",
+      "ok": true,
+      "ms": 1436,
+      "detail": "Today at the counter → Shop status · Esc ends"
+    },
+    {
+      "id": "U45",
+      "name": "Orders: bulk \"Move to stage\" with confirmation advances selected orders",
+      "ok": true,
+      "ms": 2748,
+      "detail": "allocated 6 → 4 · 2 moved to In warehouse"
+    },
+    {
+      "id": "U46",
+      "name": "Power Panel: settings search filters rows across sections; descriptions shown per section",
+      "ok": true,
+      "ms": 940,
+      "detail": "43 matching rows: Position · Style · Duration per severity (ms)"
+    },
+    {
+      "id": "U47",
+      "name": "SKU hovercard (quick peek) shows stock by branch and prices",
+      "ok": true,
+      "ms": 1678,
+      "detail": "MFIBR09 · MicroFiber 30x60 Single Sided 300GSM Mix Color"
+    },
+    {
+      "id": "U20",
+      "name": "Mobile: Design System usable; modal becomes bottom sheet with safe-area footer",
+      "ok": true,
+      "ms": 2060,
+      "detail": "sheet 390px wide · 1 controls (no drag/resize on phone)"
+    },
+    {
+      "id": "U40",
+      "name": "Mobile: FAB anchored bottom-right by policy; row menus open as bottom sheets",
+      "ok": true,
+      "ms": 1076,
+      "detail": "FAB right at x=326 · kebab → bottom sheet"
+    }
+  ],
+  "consoleErrors": []
+}

@@ -1,0 +1,84 @@
+{
+  "ts": "2026-12-02T00:41:20.779Z",
+  "base": "http://localhost:4174",
+  "cycles": 42,
+  "idleSeconds": 65,
+  "durationS": 116,
+  "checks": 49,
+  "failed": 0,
+  "stats": {
+    "block-menu": {
+      "ok": 6,
+      "fail": 0,
+      "max": 198
+    },
+    "notification-centre": {
+      "ok": 6,
+      "fail": 0,
+      "max": 209
+    },
+    "user-menu": {
+      "ok": 6,
+      "fail": 0,
+      "max": 202
+    },
+    "kpi-window": {
+      "ok": 6,
+      "fail": 0,
+      "max": 43
+    },
+    "context-menu": {
+      "ok": 6,
+      "fail": 0,
+      "max": 15
+    },
+    "ai-modal": {
+      "ok": 6,
+      "fail": 0,
+      "max": 7
+    },
+    "table-options": {
+      "ok": 6,
+      "fail": 0,
+      "max": 207
+    },
+    "block-menu@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 210
+    },
+    "notification-centre@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 222
+    },
+    "user-menu@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 186
+    },
+    "kpi-window@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 33
+    },
+    "context-menu@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 9
+    },
+    "ai-modal@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 3
+    },
+    "table-options@after-idle": {
+      "ok": 1,
+      "fail": 0,
+      "max": 192
+    }
+  },
+  "fails": [],
+  "errors": [],
+  "registryAtEnd": "0"
+}

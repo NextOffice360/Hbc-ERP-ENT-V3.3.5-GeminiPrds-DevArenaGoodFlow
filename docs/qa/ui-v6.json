@@ -1,0 +1,246 @@
+{
+  "ts": "2026-12-02T14:36:33.194Z",
+  "base": "http://localhost:4174",
+  "passed": 34,
+  "failed": 0,
+  "results": [
+    {
+      "id": "M1",
+      "name": "Glow intensity slider drives the real effect: 0 % → data-anim=off and no halo, 100 % → wide halo (pseudo-element measured)",
+      "ok": true,
+      "ms": 1621,
+      "detail": "0 % → anim=off, halo 4px · 100 % → halo 20px"
+    },
+    {
+      "id": "M2",
+      "name": "Speed slider multiplies every transition; per-component timing (drawer) edits the real CSS duration; reset restores defaults",
+      "ok": true,
+      "ms": 1263,
+      "detail": "50 % → 440ms · drawer=300 → 600ms · reset → 440ms · 100 % → 220ms"
+    },
+    {
+      "id": "M3",
+      "name": "Motion settings persist across reload (intensity 40 %)",
+      "ok": true,
+      "ms": 2190,
+      "detail": "intensity 0.4 · drawer 220ms after reload"
+    },
+    {
+      "id": "M4",
+      "name": "prefers-reduced-motion collapses every duration to 0 when the policy respects it; restored afterwards",
+      "ok": true,
+      "ms": 609,
+      "detail": "reduced → 1ms · restored → 220ms"
+    },
+    {
+      "id": "A1",
+      "name": "Audio studio lays out one category per row in the studio pane (no overlap); library search filters; per-event sound assignment persists",
+      "ok": true,
+      "ms": 3959,
+      "detail": "no overlap · library 20 → 2 for \"chime\" · success → Bell persisted"
+    },
+    {
+      "id": "A2",
+      "name": "Global mute (Owner policy) and device mute are independent and persist",
+      "ok": true,
+      "ms": 2298,
+      "detail": "global mute persisted · device mute stored per device"
+    },
+    {
+      "id": "A3",
+      "name": "Background music: enable → transport active, change track, state badge updates; disable stops",
+      "ok": true,
+      "ms": 1185,
+      "detail": "4 tracks · 4 transport controls · Background music Volume 30% playing Lo-fi pulse"
+    },
+    {
+      "id": "C1",
+      "name": "Status colours: per-part text / background / border / icon colours and background opacity write their own CSS variables and reach rendered badges",
+      "ok": true,
+      "ms": 2206,
+      "detail": "fg 17 34 204 · bg 204 221 17 · rendered rgb(17, 34, 204) · bg-a 0.4 · reset → base"
+    },
+    {
+      "id": "N1",
+      "name": "Number inputs: currency formatting with precision per kind, grouped when not focused; mouse-wheel does not change a value by accident",
+      "ok": true,
+      "ms": 802,
+      "detail": "price → \"12,500.46\" · wheel kept qty 5"
+    },
+    {
+      "id": "N2",
+      "name": "Device matrix: Touch preview renders steppers + keypad on the same field; desktop keeps spinners",
+      "ok": true,
+      "ms": 611,
+      "detail": "touch → 2 steppers + keypad · desktop → spinners only"
+    },
+    {
+      "id": "F1",
+      "name": "Fee rules carry COD fee / returns / packaging / handling; every marketplace rule has a dated source URL; Mark verified persists",
+      "ok": true,
+      "ms": 2860,
+      "detail": "11 inputs · source https://pakhisaab.com/guides/selling-on-… · verified persisted"
+    },
+    {
+      "id": "F2",
+      "name": "Calculator: recommended price meets the target margin when fed back as the selling price; higher target → higher price; never below break-even",
+      "ok": true,
+      "ms": 1792,
+      "detail": "cost 1000 · break-even 1196 · rec@18 % 1514 → net margin 18.0 % · rec@30 % 1840 · best-net badge shown"
+    },
+    {
+      "id": "F3",
+      "name": "Order-channel health: API mode without credentials is flagged; manual mode reads \"manual entry\"; outbox counts shown",
+      "ok": true,
+      "ms": 1437,
+      "detail": "API → needs credentials · manual → manual entry · 0 pending · 0 failed"
+    },
+    {
+      "id": "L1",
+      "name": "Labels v2: coverage stats; \"Suggest all missing\" reports honestly when nothing is missing; per-row suggest → review → approve writes the override + history",
+      "ok": true,
+      "ms": 2447,
+      "detail": "KEYS 153 URDU COVERAGE 100 % ROMAN COVERAGE 100 % AWAITING R… · missing-suggestions=0 · f.rack suggested \"→ بن / ریک\" → approved · history kept"
+    },
+    {
+      "id": "L2",
+      "name": "Labels export JSON downloads a review file (overrides + meta)",
+      "ok": true,
+      "ms": 114,
+      "detail": "haseeb-labels.json · 1 overrides · 1 meta rows"
+    },
+    {
+      "id": "AI1",
+      "name": "Dashboard AI assist: context-aware task list, local draft with real numbers, refine disabled without a provider, reject clears",
+      "ok": true,
+      "ms": 1924,
+      "detail": "2 tasks · \"Today Rs 15,980 in 4 bills · 7 days Rs 225,945 (40) · 30 day\" · No AI calls today · drafts are"
+    },
+    {
+      "id": "AI2",
+      "name": "Products page AI assist: table summary aggregates the visible rows locally (counts, totals, ranges)",
+      "ok": true,
+      "ms": 1621,
+      "detail": "445 rows · 5 columns. · retail: total 516,457 · avg 1,160.6 · min 0 · max 21,250"
+    },
+    {
+      "id": "AI3",
+      "name": "Item 360° AI assist: description draft with before/after compare → approve & apply saves to the product; channel pricing task explains break-even",
+      "ok": true,
+      "ms": 2943,
+      "detail": "description applied (edited) · pricing: VIP / Dealer Price: break-even Rs 270 · min Rs 294 · recommended Rs 33 · n/a"
+    },
+    {
+      "id": "AI4",
+      "name": "Provider routing & usage: Local engines by default; enabling Ollama changes the badge, the connection test reports honestly, a failed refine is counted in usage",
+      "ok": true,
+      "ms": 2753,
+      "detail": "Local engines → Ollama · llama3.2 · test \"✗ Failed to fetch\" · refine error \"Failed to fetch\" · 1 AI call today (ollama 1) · d"
+    },
+    {
+      "id": "AI5",
+      "name": "Knowledge-base grooming runs on demand and reports what it did",
+      "ok": true,
+      "ms": 99,
+      "detail": "0 merged · 0 dropped · 0 tagged"
+    },
+    {
+      "id": "G1",
+      "name": "Agents: run now records a status-ok run in history; threshold edits persist; pause skips the schedule and shows a badge",
+      "ok": true,
+      "ms": 4438,
+      "detail": "run ok · threshold 120 persisted · paused badge · ENABLED 9/11 PAUSED 1 RUNS · 24 H 10 ERRORS · 24 H 0 AVG RUN 90 ms"
+    },
+    {
+      "id": "P1",
+      "name": "Counter POS config reaches the counter: default sort, compact density, hidden price, quick-key limit",
+      "ok": true,
+      "ms": 4346,
+      "detail": "sort=priceDesc · density compact · price hidden on tiles · 4 tiles"
+    },
+    {
+      "id": "P2",
+      "name": "Recent + frequent chips appear under the quick keys and add items with one tap",
+      "ok": true,
+      "ms": 1951,
+      "detail": "1 recent · 8 frequent · chip tap → cart 1 → 2"
+    },
+    {
+      "id": "P3",
+      "name": "Search suggestions: a misspelt search offers \"Did you mean\" chips that add the product",
+      "ok": true,
+      "ms": 676,
+      "detail": "2 suggestions · first adds to cart"
+    },
+    {
+      "id": "P4",
+      "name": "Keyboard map at the counter: F5 price check, F9 note, / focuses search (configured map documented in the Power Panel)",
+      "ok": true,
+      "ms": 880,
+      "detail": "F5 ✓ · F9 ✓ · / ✓ · map F2–F10 + Del + 3*CODE documented"
+    },
+    {
+      "id": "D1",
+      "name": "Customer form: picking the city fills the province automatically (Karachi → Sindh)",
+      "ok": true,
+      "ms": 1667,
+      "detail": "Karachi → Sindh"
+    },
+    {
+      "id": "D2",
+      "name": "Product form: catalogue suggestions (brand chips after picking a category) and AI specs → tags with approve",
+      "ok": true,
+      "ms": 4114,
+      "detail": "0 sub-category + 1 brand chips · specs → viscosity:5W-30, volume:4L applied to tags"
+    },
+    {
+      "id": "D3",
+      "name": "New purchase order: choosing the supplier fills the ETA from its lead time and shows terms",
+      "ok": true,
+      "ms": 2248,
+      "detail": "Anas Autos · 6d → ETA 2026-12-08 (auto, lead time 6 d)"
+    },
+    {
+      "id": "S1",
+      "name": "Idle lock + PIN rate limiting: lock now → wrong PINs count down → lockout → Owner clears → correct PIN unlocks",
+      "ok": true,
+      "ms": 4499,
+      "detail": "\"Wrong PIN · 1 attempt left\" → \"Too many attempts — locked until 2:50:16\" · owner cleared → correct PIN unlocks"
+    },
+    {
+      "id": "S2",
+      "name": "Manager PIN rotated to a salted hash; a cashier discount prompt rejects the wrong PIN (with attempts left) and accepts the new one",
+      "ok": true,
+      "ms": 7808,
+      "detail": "salted SHA-256 hash · wrong → \"Wrong PIN · 4 attempts left\" · correct → payment modal"
+    },
+    {
+      "id": "S3",
+      "name": "Device registry: this device is registered on login; seeded devices can be revoked and re-approved; fingerprint hint shown",
+      "ok": true,
+      "ms": 1698,
+      "detail": "registered · revoke → blocked · approve → approved · hash hint shown"
+    },
+    {
+      "id": "S4",
+      "name": "Audit tools: verify chain reports intact; IP ranges validate (bad rejected, CIDR saved); CSV export downloads",
+      "ok": true,
+      "ms": 1344,
+      "detail": "✓ chain intact · 5 links checked · invalid rejected · 2 ranges saved · CSV 50 rows"
+    },
+    {
+      "id": "S5",
+      "name": "Idle timer really locks: 1-minute idle limit locks the screen without any input (waits ≈ 65 s)",
+      "ok": true,
+      "ms": 62673,
+      "detail": "locked after 60 s idle · unlocked with the user PIN · limit reset to 0"
+    },
+    {
+      "id": "Z1",
+      "name": "No uncaught page errors across the RAW-16 session",
+      "ok": true,
+      "ms": 1,
+      "detail": "clean"
+    }
+  ]
+}

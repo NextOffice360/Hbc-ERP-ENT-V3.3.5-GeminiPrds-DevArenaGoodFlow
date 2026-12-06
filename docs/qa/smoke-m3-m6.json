@@ -1,0 +1,233 @@
+{
+  "ts": "2026-12-03T01:11:44.019Z",
+  "base": "http://localhost:4174",
+  "pass": 32,
+  "fail": 0,
+  "results": [
+    {
+      "id": "S1",
+      "name": "Login screen renders with staff list",
+      "ok": true,
+      "ms": 337,
+      "detail": "11 users"
+    },
+    {
+      "id": "S2",
+      "name": "Owner PIN login",
+      "ok": true,
+      "ms": 1899,
+      "detail": "dashboard mounted"
+    },
+    {
+      "id": "A11a",
+      "name": "Gate pill shows Shop Closed initially",
+      "ok": true,
+      "ms": 131,
+      "detail": "Shop Closed"
+    },
+    {
+      "id": "A3a",
+      "name": "Open 3 tabs via rail (POS gated, Products, Customers)",
+      "ok": true,
+      "ms": 1815,
+      "detail": "4 tabs"
+    },
+    {
+      "id": "G1",
+      "name": "Open the shop from the blocker → gate pill live in all tabs",
+      "ok": true,
+      "ms": 794,
+      "detail": "Shop Open\n1:10 AM"
+    },
+    {
+      "id": "A11b",
+      "name": "POS tab is no longer blocked (no reload)",
+      "ok": true,
+      "ms": 637,
+      "detail": "pos rendered"
+    },
+    {
+      "id": "P1",
+      "name": "POS: search + add + charge cash → receipt",
+      "ok": true,
+      "ms": 4589,
+      "detail": "charged Rs 576"
+    },
+    {
+      "id": "P2",
+      "name": "Sales history shows the invoice; receipt drawer opens with preview",
+      "ok": true,
+      "ms": 1934,
+      "detail": "\t"
+    },
+    {
+      "id": "A12",
+      "name": "Offline pill truthful: simulate offline → sale queues → TMP number → reconnect flushes",
+      "ok": true,
+      "ms": 11351,
+      "detail": "queued=1 → flushed; latest \t"
+    },
+    {
+      "id": "A8",
+      "name": "Palette searches real data (SKU → Item 360°)",
+      "ok": true,
+      "ms": 2014,
+      "detail": "item 360 opened from palette"
+    },
+    {
+      "id": "A8b",
+      "name": "Palette action: type \"shop\" → shift action listed",
+      "ok": true,
+      "ms": 594,
+      "detail": "action found"
+    },
+    {
+      "id": "A7",
+      "name": "Notification deep-links to record; approval inline approve mutates",
+      "ok": true,
+      "ms": 2327,
+      "detail": "12 notifications · approved=true · navigated to /ai?agent=competitorWatch"
+    },
+    {
+      "id": "A1",
+      "name": "Dock opens; drag handle resizes by ≈120px; persists after reload",
+      "ok": true,
+      "ms": 2793,
+      "detail": "340 → 462 → reload 462"
+    },
+    {
+      "id": "A4",
+      "name": "Tabs restored after reload; switch, middle-click close, Alt+1",
+      "ok": true,
+      "ms": 1427,
+      "detail": "8 tabs restored · switched to /products · after mid-click 7 · Alt+1 → /dashboard"
+    },
+    {
+      "id": "A5",
+      "name": "Split view renders two live panes; divider drag changes ratio",
+      "ok": true,
+      "ms": 2426,
+      "detail": "370 → 500"
+    },
+    {
+      "id": "A2",
+      "name": "Dashboard block drag reorder + ⋮ Move Down persists order",
+      "ok": true,
+      "ms": 2383,
+      "detail": "today,gate → gate,today"
+    },
+    {
+      "id": "A10",
+      "name": "Dock a block to the side panel → appears in dock; undock returns",
+      "ok": true,
+      "ms": 786,
+      "detail": "today docked (removed from flow=true) and undocked"
+    },
+    {
+      "id": "A14",
+      "name": "Role switch to Cashier removes cost column in Products tab",
+      "ok": true,
+      "ms": 3480,
+      "detail": "Cost column removed for Cashier"
+    },
+    {
+      "id": "A13",
+      "name": "Keyboard: Esc closes only top overlay, Ctrl+B cycles rail, Ctrl+. toggles dock",
+      "ok": true,
+      "ms": 1565,
+      "detail": "dock 0→1 · rail icons width 60"
+    },
+    {
+      "id": "A6",
+      "name": "Pop-out opens a new window sharing data (BroadcastChannel)",
+      "ok": true,
+      "ms": 1827,
+      "detail": "Dashboard · Haseeb Autos ERP"
+    },
+    {
+      "id": "W1",
+      "name": "Warehouse flow: create pick list → pick → pack → dispatch",
+      "ok": true,
+      "ms": 4749,
+      "detail": "pick list 2 lines picked, packed, dispatched"
+    },
+    {
+      "id": "K1",
+      "name": "Customers: collect khata payment updates balance",
+      "ok": true,
+      "ms": 2657,
+      "detail": "\t → collected 1000"
+    },
+    {
+      "id": "C1",
+      "name": "Close the shop with blind count → variance approval",
+      "ok": true,
+      "ms": 1315,
+      "detail": "Shop Closed"
+    },
+    {
+      "id": "PP1",
+      "name": "Power Panel: change tax profile → finance reflects; data interpretation switch",
+      "ok": true,
+      "ms": 1346,
+      "detail": "sections render"
+    },
+    {
+      "id": "AI1",
+      "name": "AI hub: run agents produces findings with actions",
+      "ok": true,
+      "ms": 1413,
+      "detail": "50 findings"
+    },
+    {
+      "id": "A15-classic-desk",
+      "name": "Shell variant classic-desk",
+      "ok": true,
+      "ms": 2386,
+      "detail": "classic-desk"
+    },
+    {
+      "id": "A15-touch-flow",
+      "name": "Shell variant touch-flow",
+      "ok": true,
+      "ms": 16971,
+      "detail": "touch-flow"
+    },
+    {
+      "id": "A15-focus-zen",
+      "name": "Shell variant focus-zen",
+      "ok": true,
+      "ms": 2037,
+      "detail": "focus-zen"
+    },
+    {
+      "id": "A15-core-os",
+      "name": "Shell variant core-os",
+      "ok": true,
+      "ms": 2151,
+      "detail": "core-os"
+    },
+    {
+      "id": "L1",
+      "name": "Urdu RTL mode renders with LTR numbers",
+      "ok": true,
+      "ms": 1727,
+      "detail": "rtl"
+    },
+    {
+      "id": "A9",
+      "name": "Mobile: bottom nav opens screens; hamburger drawer lists modules",
+      "ok": true,
+      "ms": 4117,
+      "detail": "24 modules in drawer · orders route /orders"
+    },
+    {
+      "id": "A9b",
+      "name": "Mobile POS cart sheet",
+      "ok": true,
+      "ms": 80,
+      "detail": "/pos"
+    }
+  ],
+  "consoleErrors": []
+}

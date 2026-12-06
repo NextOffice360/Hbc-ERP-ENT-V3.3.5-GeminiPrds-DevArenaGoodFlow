@@ -1,0 +1,57 @@
+{
+  "ts": "2026-12-03T01:13:12.204Z",
+  "base": "http://localhost:4174",
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "L1",
+      "name": "Login Screen: Redesigned enterprise layout, department filters, and physical keyboard PIN entry",
+      "ok": true,
+      "ms": 2198,
+      "detail": "Enterprise branding verified · Department filters active · Physical keyboard PIN entry & Enter login successful"
+    },
+    {
+      "id": "L2",
+      "name": "Power Panel Animations: Clean grid layout with zero vertical text wrapping or truncation on timing labels",
+      "ok": true,
+      "ms": 547,
+      "detail": "All 8 timing items cleanly aligned in grid without wrapping: [Drawers · Modals & windows · Dropdowns & menus · Panels & cards]"
+    },
+    {
+      "id": "I1",
+      "name": "Brand Icons: Prominent size (20px), distinct authentic brand coloring, and CSS hover zoom animation",
+      "ok": true,
+      "ms": 1506,
+      "detail": "Prominent icons verified: width=20px · hover zoom hover:scale-115 active · official brand colors"
+    },
+    {
+      "id": "R1",
+      "name": "Reports: Detailed sales analytics renders with interactive DataAwareTable, sorting, and export",
+      "ok": true,
+      "ms": 586,
+      "detail": "Detailed Sales DataAwareTable active · Table options menu & CSV export functional"
+    },
+    {
+      "id": "R2",
+      "name": "Reports: Profitability & Top Items tabs render with multi-sort, column pickers, and profit aggregates",
+      "ok": true,
+      "ms": 1526,
+      "detail": "Profitability, Top Items, and Aging tabs all rendered with DataAwareTable grids · row click navigates to Item 360°"
+    },
+    {
+      "id": "S1",
+      "name": "Window Gestures: Hardware GPU translate3d direct dragging eliminates React re-render stutter",
+      "ok": true,
+      "ms": 1638,
+      "detail": "translate3d GPU direct transform active during drag · 60/120fps hardware motion · clean position commit on release"
+    },
+    {
+      "id": "Z1",
+      "name": "No uncaught page errors across RAW-21 suite",
+      "ok": true,
+      "ms": 0,
+      "detail": "clean"
+    }
+  ]
+}

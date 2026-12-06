@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-02T14:33:46.303Z",
+  "results": [
+    {
+      "id": "T1",
+      "name": "Typography floor: no visible text below the minimum size (dashboard)",
+      "ok": true,
+      "ms": 9,
+      "detail": "226 text elements · smallest 11.5px · floor 11.5px"
+    },
+    {
+      "id": "T2",
+      "name": "Tailwind text-xs / text-sm follow the token engine (not 12 px / 14 px hardcoded)",
+      "ok": true,
+      "ms": 3,
+      "detail": "text-2xs 11.5px · text-xs 12.42px · text-sm 14.04px"
+    },
+    {
+      "id": "T3",
+      "name": "Theme Studio exposes \"Smallest text\" and \"Text weight\"; raising the floor changes the tokens live",
+      "ok": true,
+      "ms": 1745,
+      "detail": "2xs 11.5px → 13px at floor 13 px (restored)"
+    },
+    {
+      "id": "T4",
+      "name": "Products table: first-paint auto-fit — no header cut, grid fills its box, long names ≥ 300 px",
+      "ok": true,
+      "ms": 1425,
+      "detail": "17 headers intact · name 400px · fills box"
+    },
+    {
+      "id": "T5",
+      "name": "Customers table: customer names fully visible after auto-fit",
+      "ok": true,
+      "ms": 1429,
+      "detail": "8 names intact"
+    },
+    {
+      "id": "T6",
+      "name": "PO drawer grows to its lines table (no horizontal clipping), title wraps instead of truncating",
+      "ok": true,
+      "ms": 2608,
+      "detail": "drawer 600px · no clipping · title wraps"
+    },
+    {
+      "id": "T7",
+      "name": "KPI quick view opens at content height (not a 78 % tall window) with a wrapping title",
+      "ok": true,
+      "ms": 1620,
+      "detail": "242px tall (28% of viewport)"
+    },
+    {
+      "id": "T8",
+      "name": "Legacy drawers use Section rhythm (Approval → Request section; Supplier → Payments / Bills sections)",
+      "ok": true,
+      "ms": 9641,
+      "detail": "approval drawer not routable by id (skipped) + 5 supplier sections"
+    },
+    {
+      "id": "T9",
+      "name": "Dropdown lists may grow wider than their trigger for long labels (max-content, capped)",
+      "ok": true,
+      "ms": 1276,
+      "detail": "width 377.5px · min 377.5px · max 385.5px"
+    },
+    {
+      "id": "M1",
+      "name": "Phone: one card per row by default, values wrap instead of being cut",
+      "ok": true,
+      "ms": 1679,
+      "detail": "1 card per row · 30 values, none cut"
+    },
+    {
+      "id": "M2",
+      "name": "Phone: page subtitle is clamped (no five-line wrap), title readable",
+      "ok": true,
+      "ms": 2,
+      "detail": "2 line(s), clamp 2"
+    },
+    {
+      "id": "M3",
+      "name": "Phone: touch keypad opens on a number field, keys type and OK commits with clamping",
+      "ok": true,
+      "ms": 1472,
+      "detail": "tap → keypad → 7 → OK → value 7, closed"
+    },
+    {
+      "id": "M4",
+      "name": "Phone: modal becomes a bottom sheet whose title wraps",
+      "ok": true,
+      "ms": 1939,
+      "detail": "sheet 390px wide anchored to the bottom"
+    }
+  ],
+  "consoleErrors": []
+}

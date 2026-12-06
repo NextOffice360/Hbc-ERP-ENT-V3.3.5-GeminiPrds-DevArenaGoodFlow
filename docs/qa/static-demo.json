@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-03T01:15:38.303Z",
+  "url": "file:///home/user/workspace/Hbc-ERP-ENT-V3.3.5-Gemini/demo/index.html",
+  "results": [
+    {
+      "id": "D1",
+      "name": "Opens from disk: login screen with staff cards (seed embedded, no fetch)",
+      "ok": true,
+      "ms": 542,
+      "detail": "11 staff cards · url file:///home/user/workspace/Hb…"
+    },
+    {
+      "id": "D2",
+      "name": "Owner PIN login → dashboard renders with live numbers",
+      "ok": true,
+      "ms": 2090,
+      "detail": "dashboard mounted"
+    },
+    {
+      "id": "D3",
+      "name": "Hash navigation works on file:// (replaceState fallback): Products shows the seeded catalogue",
+      "ok": true,
+      "ms": 1050,
+      "detail": "445 of 445 items"
+    },
+    {
+      "id": "D4",
+      "name": "Open the shop (number inputs, shift) → POS sale with cash payment completes",
+      "ok": true,
+      "ms": 9313,
+      "detail": "sold Rs 288"
+    },
+    {
+      "id": "D5",
+      "name": "Reload from disk: data persisted in IndexedDB (sale in history), session restored or login shown",
+      "ok": true,
+      "ms": 1658,
+      "detail": "latest \t"
+    },
+    {
+      "id": "D6",
+      "name": "Zero network: every request stayed on file:/data:/blob: and no console errors",
+      "ok": true,
+      "ms": 0,
+      "detail": "no external requests, no errors"
+    }
+  ],
+  "errors": []
+}

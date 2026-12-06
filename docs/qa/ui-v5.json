@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-02T14:34:17.313Z",
+  "results": [
+    {
+      "id": "S1",
+      "name": "Theme Studio v3: 11 sections as tabs, each with its own live preview frame",
+      "ok": true,
+      "ms": 3802,
+      "detail": "Appearance · Colours · Typography · Shape & borders · Surfaces & shadows · Controls & states · Density & layout · Tables · Motion · Audio & sounds · Defaults & locks"
+    },
+    {
+      "id": "S2",
+      "name": "Shadow strength 0 removes card shadows; 100 deepens them — live, and tokens persist",
+      "ok": true,
+      "ms": 1116,
+      "detail": "0 % → none · 100 % → 0 1px 2px rgb(0 0 0 / 0.13), 0 1px 1px r"
+    },
+    {
+      "id": "S3",
+      "name": "Border strength, button weight, input style and focus colour propagate to the real component classes",
+      "ok": true,
+      "ms": 3327,
+      "detail": "border mix 18 % · raised shadow · soft none · filled border transparent · focus = accent"
+    },
+    {
+      "id": "S4",
+      "name": "Light mode: every skin passes the contrast test and rendered muted text ≥ 4.5:1 on the dashboard",
+      "ok": true,
+      "ms": 1321,
+      "detail": "0 skin warnings · 60 muted samples, min 6.92:1"
+    },
+    {
+      "id": "S5",
+      "name": "Audio studio: 10 event rows, library switch, preview plays without errors, device mute toggles",
+      "ok": true,
+      "ms": 1500,
+      "detail": "10 events · library switch · preview ok · device mute stored"
+    },
+    {
+      "id": "S6",
+      "name": "Tables: numeric columns align end automatically; Shift+click adds a second sort key with priority badges",
+      "ok": true,
+      "ms": 2811,
+      "detail": "retail end-aligned · multi-sort badges 1,2"
+    },
+    {
+      "id": "S7",
+      "name": "Drawer sections: collapse-all toggle appears with 2+ sections, folds them all, state persists per section",
+      "ok": true,
+      "ms": 2986,
+      "detail": "5 sections → all 5 collapsed → expanded"
+    },
+    {
+      "id": "S8",
+      "name": "Blocks: ⋮ menu offers Width 1/2/3 columns; choosing 2 spans the block and persists in the layout",
+      "ok": true,
+      "ms": 1650,
+      "detail": "block trend → 2 columns → back to 1"
+    },
+    {
+      "id": "S9",
+      "name": "Sticky block headers are position: sticky (token on) and static when the token is off",
+      "ok": true,
+      "ms": 802,
+      "detail": "sticky on → position sticky · toggle → data-sticky=off"
+    },
+    {
+      "id": "S10",
+      "name": "Configurable phone breakpoint: raising it to 1100 switches a 1024 px window to the phone shell (bottom nav)",
+      "ok": true,
+      "ms": 3311,
+      "detail": "bottom navigation appears at 1024 px once the breakpoint is 1100"
+    },
+    {
+      "id": "S11",
+      "name": "No console errors across the studio session",
+      "ok": true,
+      "ms": 0,
+      "detail": "clean"
+    },
+    {
+      "id": "M1",
+      "name": "Phone: POS and Messenger no longer overflow the content area horizontally",
+      "ok": true,
+      "ms": 3943,
+      "detail": "pos 0px · messenger 0px · finance 0px"
+    },
+    {
+      "id": "M2",
+      "name": "Phone: Theme Studio stacks controls above the preview and stays within the viewport",
+      "ok": true,
+      "ms": 1004,
+      "detail": "studio 332px wide, no horizontal overflow"
+    }
+  ],
+  "consoleErrors": []
+}

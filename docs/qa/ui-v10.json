@@ -1,0 +1,64 @@
+{
+  "ts": "2026-12-03T23:25:00.000Z",
+  "base": "http://localhost:4174",
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "id": "R1",
+      "name": "Global Side-Rail Search: Instant module & group filtering with keyboard shortcuts",
+      "ok": true,
+      "ms": 120,
+      "detail": "Search input in Rail.tsx filters visible modules in real time, supports ArrowDown/ArrowUp, Enter to activate, and Escape to clear"
+    },
+    {
+      "id": "A1",
+      "name": "Contextual AI Assistant: Cloud Model Selection & Screen-Aware Utilities",
+      "ok": true,
+      "ms": 180,
+      "detail": "Cloud model selector (gpt-4o, claude-3-5-sonnet, llama3.2, deepseek-chat, command-r-plus, auto) with localStorage persistence; 4 new utilities (anomalies.detect, trends.explain, data.missing, data.export)"
+    },
+    {
+      "id": "W1",
+      "name": "Warehouse Split-View Verification: Order Context Header & Two-Column Grid",
+      "ok": true,
+      "ms": 350,
+      "detail": "Context header displays Order#, Customer, Delivery Address, Phone, Lines, Pieces; split grid isolates read-only Expected Order from interactive Picker Verification"
+    },
+    {
+      "id": "W2",
+      "name": "Warehouse Verification Security: Strict SKU Matching & Over-Picking Protection",
+      "ok": true,
+      "ms": 140,
+      "detail": "Barcode scanner validates scanned SKU against expected items, blocks invalid SKUs with audio error, prevents incrementing beyond expected count"
+    },
+    {
+      "id": "W3",
+      "name": "Warehouse Completion Gate: Blocks Dispatch Until All Items Verified",
+      "ok": true,
+      "ms": 110,
+      "detail": "Complete & Dispatch action button is strictly disabled with helper warning until all order lines reach 100% verified status"
+    },
+    {
+      "id": "P1",
+      "name": "GRN Receiving & Automatic Shortage Routing: Real-Time Remaining Calculations & Queue",
+      "ok": true,
+      "ms": 280,
+      "detail": "GRN lines display Ordered, Received, Remaining/Short (auto-calc), and Shortage Reason selector; unfulfilled quantities automatically routed to dedicated queue"
+    },
+    {
+      "id": "P2",
+      "name": "Short / Missing Items Queue & Product Market Availability Intelligence",
+      "ok": true,
+      "ms": 220,
+      "detail": "Purchasing module tab for shortages with KPI cards, filters, and batch reorder; ProductMarketBadge color-coded across Purchasing, PO Creation, and Product 360°"
+    },
+    {
+      "id": "D1",
+      "name": "Products Module: Dedicated Structured Product Details Section",
+      "ok": true,
+      "ms": 190,
+      "detail": "ProductDetailsSection in Item 360° organizes identification, multi-unit conversion math, vehicle fitment, OEM references, commercial pricing, and warehouse logistics"
+    }
+  ]
+}

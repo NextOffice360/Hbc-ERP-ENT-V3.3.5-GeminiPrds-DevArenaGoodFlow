@@ -1,0 +1,184 @@
+{
+  "ts": "2026-12-02T14:33:06.842Z",
+  "base": "http://localhost:4174",
+  "pass": 25,
+  "fail": 0,
+  "results": [
+    {
+      "id": "S1",
+      "name": "Owner login",
+      "ok": true,
+      "ms": 1773,
+      "detail": "ok"
+    },
+    {
+      "id": "V1",
+      "name": "Floating surfaces are opaque by default (popover, select list, context menu, tooltip)",
+      "ok": true,
+      "ms": 1487,
+      "detail": "acrylic off · menu rgb(17, 24, 39) · tooltip rgb(17, 24, 39)"
+    },
+    {
+      "id": "V2",
+      "name": "Number spinners hidden until hover/focus; stepper buttons appear when the policy says always",
+      "ok": true,
+      "ms": 1063,
+      "detail": "spin=hover · +1 → 6 · Shift+↑ → 16"
+    },
+    {
+      "id": "V3",
+      "name": "Notifications: position/style/duration from policy; pause-on-hover keeps the toast; progress bar present",
+      "ok": true,
+      "ms": 10100,
+      "detail": "position top-start · paused while hovered (still visible after 8 s) · solid style applies"
+    },
+    {
+      "id": "V4",
+      "name": "Status colours: Owner override changes --hbc-status-critical and every critical badge",
+      "ok": true,
+      "ms": 707,
+      "detail": "critical 248 113 113 → 170 0 255 · badge rgb(170, 0, 255)"
+    },
+    {
+      "id": "V5",
+      "name": "Field info icons with explanations; guide modal (“How it works”) on screens; shortcut overlay via Ctrl+/",
+      "ok": true,
+      "ms": 3561,
+      "detail": "3 guide steps · 9 field hints · tooltip “Cost\nLast purchase cost. With …” · overlay filters"
+    },
+    {
+      "id": "V6",
+      "name": "Recency marks: newly created customer shows NEW mark and row stripe",
+      "ok": true,
+      "ms": 2733,
+      "detail": "1 new row marked"
+    },
+    {
+      "id": "V7",
+      "name": "Row actions: floating cluster at the row edge on hover; dedicated actions column off by default, togglable in Show/Hide Columns",
+      "ok": true,
+      "ms": 2689,
+      "detail": "cluster at x=1293 inside the visible edge 1423 · actions column hidden → shown → hidden"
+    },
+    {
+      "id": "V8",
+      "name": "Expanded details: structured facts from hidden columns; “Expanded details…” picker changes the set",
+      "ok": true,
+      "ms": 1406,
+      "detail": "8 facts (Line, Supplier, Made In, B2…) → 9 after picker change"
+    },
+    {
+      "id": "V9",
+      "name": "Layout toggle: list ↔ grid with configurable cards per row",
+      "ok": true,
+      "ms": 1536,
+      "detail": "grid 2 → 3 per row (card 380px of 1168px) → list"
+    },
+    {
+      "id": "V10",
+      "name": "Keyboard: arrow keys move the active row and the action cluster follows it",
+      "ok": true,
+      "ms": 261,
+      "detail": "active row 2 · cluster aligned"
+    },
+    {
+      "id": "V12",
+      "name": "Product images: placeholder thumbnails everywhere; click opens the zoom viewer with wheel zoom",
+      "ok": true,
+      "ms": 607,
+      "detail": "24 thumbnails · zoom 100% → 115%"
+    },
+    {
+      "id": "V13",
+      "name": "Tags: add a tag on a product → tag pill filter narrows the catalogue; Item 360° shows the tag",
+      "ok": true,
+      "ms": 3784,
+      "detail": "#Fast mover · 445 → 1 rows"
+    },
+    {
+      "id": "V14",
+      "name": "Item 360°: Alternatives tab lists explainable substitutes (declared first) with add-to-cart; Replenish tab computes advice",
+      "ok": true,
+      "ms": 1456,
+      "detail": "8 alternatives · replenish status dead"
+    },
+    {
+      "id": "V15",
+      "name": "Scanner v2 in POS: qty prefix, stock badges, unknown code → logged + demand action; Add all puts the right qty in the cart",
+      "ok": true,
+      "ms": 1985,
+      "detail": "3*CODE → qty 3 (in) · unknown → demand note · cart qty 3"
+    },
+    {
+      "id": "V16",
+      "name": "POS: category tiles → grid/list toggle → price-check mode shows details instead of adding (F5)",
+      "ok": true,
+      "ms": 1279,
+      "detail": "10 category tiles · list 4 rows · price check showed tiers without adding"
+    },
+    {
+      "id": "V17",
+      "name": "POS: line discount accepts \"10%\", bill discount accepts \"%\", totals come from the engine (promo not double-counted)",
+      "ok": true,
+      "ms": 1560,
+      "detail": "subtotal 376 · 10% line → Discounts (10.1 %)\nRs -38 · +5% bill → Discounts (15.2 %)\nRs -57"
+    },
+    {
+      "id": "V18",
+      "name": "POS: invoice note (F9), hold keeps bill fields, recall restores them",
+      "ok": true,
+      "ms": 6304,
+      "detail": "note + bill discount survived hold → recall"
+    },
+    {
+      "id": "V19",
+      "name": "POS: complete sale with cash tendered → receipt shows tendered & change; sale record carries them",
+      "ok": true,
+      "ms": 1611,
+      "detail": "receipt lists tendered, change and the note"
+    },
+    {
+      "id": "V20",
+      "name": "POS: exchange flow — return via gift credit, credit pre-applied to the next bill",
+      "ok": true,
+      "ms": 5660,
+      "detail": "Exchange credit GC-CN-00001 Rs -376 → gift row pre-filled GC-CN-00001"
+    },
+    {
+      "id": "V21",
+      "name": "Demand: Unidentified scans tab lists logged codes with Product / Demand / Match actions",
+      "ok": true,
+      "ms": 640,
+      "detail": "2 unidentified codes · 1 with actions"
+    },
+    {
+      "id": "V22",
+      "name": "Tabs v3: named group chip collapses its tabs; tab search (Ctrl+Shift+F) filters and activates; Ctrl+1 / Ctrl+9 switch",
+      "ok": true,
+      "ms": 3815,
+      "detail": "group “Stock work” collapses · search → /customers · Ctrl+1 → /dashboard · Ctrl+9 → /customers"
+    },
+    {
+      "id": "V23",
+      "name": "Keyboard: rail arrow keys move between modules; Enter opens; tab strip ← → moves focus",
+      "ok": true,
+      "ms": 643,
+      "detail": "↓↓ → nav-pos · Enter → /pos · tab ← keeps focus on a tab"
+    },
+    {
+      "id": "V24",
+      "name": "Power Panel → Counter POS: quick keys editor pins an item that appears on the POS quick-key bar",
+      "ok": true,
+      "ms": 1345,
+      "detail": "1 pinned in settings → 1 quick key(s) at the counter"
+    },
+    {
+      "id": "V11",
+      "name": "Mobile: swipe left on a card opens its actions; stepper buttons on quantity fields",
+      "ok": true,
+      "ms": 3387,
+      "detail": "swipe → 4 actions · touch stepper present"
+    }
+  ],
+  "consoleErrors": []
+}

@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-01T20:34:15.025Z",
+  "results": [
+    {
+      "id": "D1",
+      "name": "Fresh load: stamped worker controls the page and precaches the build",
+      "ok": true,
+      "ms": 638,
+      "detail": "build 20261201202639 · 78 assets precached · controller=true · navs=1"
+    },
+    {
+      "id": "D2",
+      "name": "Login screen is flash-free for 10 s (no navigations, no errors)",
+      "ok": true,
+      "ms": 10083,
+      "detail": "25 samples, 0 navigations, 0 errors"
+    },
+    {
+      "id": "D3a",
+      "name": "Login → dashboard, then a NEW DEPLOY lands: an unvisited screen still opens from the precache (no reload)",
+      "ok": true,
+      "ms": 2666,
+      "detail": "deploy 20261201203339 (142 files re-hashed) · old entry → 404 · Suppliers opened from precache · navs unchanged"
+    },
+    {
+      "id": "D3b",
+      "name": "Asset cache evicted → stale chunk → exactly one automatic reload, then healthy on the new build",
+      "ok": true,
+      "ms": 11885,
+      "detail": "reloads=1 navs=1 · build 20261201203339 · caches 2 (all new) · 78 assets"
+    },
+    {
+      "id": "D4",
+      "name": "Opening the app after ANOTHER deploy: at most one silent refresh, old caches dropped, no errors",
+      "ok": true,
+      "ms": 14324,
+      "detail": "navs=2 (1 load + 1 refresh) · build 20261201203352 · 78 assets · caches 3"
+    },
+    {
+      "id": "D5",
+      "name": "Real build restored atomically: preview answers 200 for every request during the swap",
+      "ok": true,
+      "ms": 8712,
+      "detail": "50 requests, all 200 · now on build 20261201203408 · caches clean"
+    }
+  ]
+}

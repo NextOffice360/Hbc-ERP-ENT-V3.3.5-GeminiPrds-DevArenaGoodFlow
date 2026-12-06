@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Haseeb Autos ERP",
+  "version": "3.3.5",
+  "identifier": "pk.haseebautos.erp.desktop",
+  "build": { "beforeDevCommand": "npm run dev", "beforeBuildCommand": "npm run build", "devUrl": "http://localhost:5174", "frontendDist": "../dist" },
+  "app": {
+    "windows": [{ "title": "Haseeb Autos ERP", "width": 1440, "height": 900, "minWidth": 360, "minHeight": 640, "resizable": true, "decorations": true, "theme": "Dark" }],
+    "security": { "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*; font-src 'self' data:" }
+  },
+  "bundle": { "active": true, "targets": ["msi", "nsis", "deb", "appimage", "dmg"], "icon": ["../public/icons/icon-192.png", "../public/icons/icon-512.png"], "category": "Business" },
+  "plugins": { "shell": { "open": true }, "updater": { "active": false } }
+}

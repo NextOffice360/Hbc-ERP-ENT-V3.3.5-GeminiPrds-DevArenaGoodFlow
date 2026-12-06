@@ -1,0 +1,119 @@
+{
+  "ranAt": "2026-11-30T00:57:42.637Z",
+  "url": "http://localhost:4174/",
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "name": "title renamed",
+      "ok": true,
+      "detail": "Hbc-ERP-ENT-V3.3.5-Gemini · Haseeb Autos ERP"
+    },
+    {
+      "name": "skin -HBC-Auto-Carbon",
+      "ok": true,
+      "detail": "auto-carbon · primary 249 115 22"
+    },
+    {
+      "name": "skin -HBC-Bazaar-Gold",
+      "ok": true,
+      "detail": "bazaar-gold · primary 250 204 21"
+    },
+    {
+      "name": "skin -HBC-Aurora-AI",
+      "ok": true,
+      "detail": "aurora-ai · primary 167 139 250"
+    },
+    {
+      "name": "skin -HBC-Emerald-Ledger",
+      "ok": true,
+      "detail": "emerald-ledger · primary 52 211 153"
+    },
+    {
+      "name": "skin -HBC-Industrial-Steel",
+      "ok": true,
+      "detail": "industrial-steel · primary 148 163 184"
+    },
+    {
+      "name": "skin -HBC-Midnight-Pro",
+      "ok": true,
+      "detail": "midnight-pro · primary 56 189 248"
+    },
+    {
+      "name": "skin -HBC-Minimal-Paper",
+      "ok": true,
+      "detail": "minimal-paper · primary 245 245 244"
+    },
+    {
+      "name": "skin -HBC-Core-Slate",
+      "ok": true,
+      "detail": "core-slate · primary 96 165 250"
+    },
+    {
+      "name": "shell -HBC-Classic-Desk",
+      "ok": true,
+      "detail": "row-h 30px"
+    },
+    {
+      "name": "shell -HBC-Touch-Flow",
+      "ok": true,
+      "detail": "row-h 54px"
+    },
+    {
+      "name": "shell -HBC-Focus-Zen",
+      "ok": true,
+      "detail": "row-h 46px"
+    },
+    {
+      "name": "shell -HBC-Core-OS",
+      "ok": true,
+      "detail": "row-h 40px"
+    },
+    {
+      "name": "urdu rtl",
+      "ok": true
+    },
+    {
+      "name": "table rows virtualized (>0, <422 rendered)",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "name": "shift-click range → bulk bar 3 selected",
+      "ok": true
+    },
+    {
+      "name": "Esc clears selection",
+      "ok": true
+    },
+    {
+      "name": "drawer opens",
+      "ok": true
+    },
+    {
+      "name": "dirty guard shown",
+      "ok": true
+    },
+    {
+      "name": "drawer closed after discard",
+      "ok": true
+    },
+    {
+      "name": "scanner duplicate → ×2",
+      "ok": true
+    },
+    {
+      "name": "draft saved bar",
+      "ok": true
+    },
+    {
+      "name": "draft restore prompt after reload",
+      "ok": true
+    },
+    {
+      "name": "zero console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

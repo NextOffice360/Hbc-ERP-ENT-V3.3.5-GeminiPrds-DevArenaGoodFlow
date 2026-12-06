@@ -1,0 +1,50 @@
+{
+  "ts": "2026-12-03T01:10:03.798Z",
+  "base": "http://localhost:4174",
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "id": "P1",
+      "name": "POS: Clear cart action button empties cart cleanly with zero leftover lines",
+      "ok": true,
+      "ms": 2105,
+      "detail": "Cart had 1 line(s) -> clicked Clear -> 0 lines (clean cart)"
+    },
+    {
+      "id": "P2",
+      "name": "POS: Multi-unit selection (Pieces, Box, Carton) with auto-calculated pack multipliers and prices",
+      "ok": true,
+      "ms": 1346,
+      "detail": "Unit pc (Rs 1250) -> Box (Rs 11875) -> Carton (Rs 112500) with piece conversion math"
+    },
+    {
+      "id": "P3",
+      "name": "POS: Standalone mobile camera scanner modal opens with flashlight, camera switcher and queue",
+      "ok": true,
+      "ms": 563,
+      "detail": "Mobile camera viewfinder active · Flashlight torch toggle · Front/back camera switcher · Commit queue"
+    },
+    {
+      "id": "P4",
+      "name": "Payment Modal: Dynamic intelligent fields according to selected payment method (Cash, Raast, Wallet, Card, Cheque)",
+      "ok": true,
+      "ms": 2274,
+      "detail": "Data-aware fields verified: Cash notes, Bank dropdown, Wallet mobile 03xx, Card terminal/last-4, Cheque due date"
+    },
+    {
+      "id": "M1",
+      "name": "Mobile Shell: Sleek off-canvas edge indicator replaces intrusive floating button that ate screenspace",
+      "ok": true,
+      "ms": 1536,
+      "detail": "Off-canvas edge indicator anchored at right edge (x=379px, width=14px) · zero content obstruction"
+    },
+    {
+      "id": "Z1",
+      "name": "No uncaught page errors across RAW-22 suite",
+      "ok": true,
+      "ms": 0,
+      "detail": "clean"
+    }
+  ]
+}

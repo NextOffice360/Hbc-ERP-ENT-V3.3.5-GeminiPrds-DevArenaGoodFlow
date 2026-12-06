@@ -1,0 +1,45 @@
+{
+  "name": "hbc-erp-ent-v3.3.5-gemini",
+  "private": true,
+  "version": "3.3.5",
+  "type": "module",
+  "description": "Haseeb Autos ERP v3.3.5-SOT \u2014 frontend on the locked stack (React 19 \u00b7 TS 5.9 \u00b7 Vite 8 \u00b7 Tailwind 4 \u00b7 TanStack \u00b7 Zod 4 \u00b7 motion \u00b7 Dexie 4): -HBC- shell, policy registry, offline-first domain core, 24 modules, PWA",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5174",
+    "build": "vite build --outDir dist-next && node scripts/stamp-sw.mjs dist-next && node scripts/deploy-dist.mjs dist-next dist",
+    "preview": "sh -c 'test -d node_modules || npm install; test -d dist || npm run build; vite preview --host 0.0.0.0 --port 4174 --strictPort'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "seed": "python3 scripts/build-seed.py",
+    "test": "vitest run",
+    "e2e": "node scripts/qa/e2e-smoke.mjs",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "build:demo": "node scripts/build-demo.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/noto-nastaliq-urdu": "^5.2.0",
+    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-table": "8",
+    "@tanstack/react-virtual": "^3.14.29",
+    "dexie": "^4.4.7",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

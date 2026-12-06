@@ -1,0 +1,149 @@
+{
+  "ts": "2026-12-03T01:12:37.972Z",
+  "base": "http://localhost:4174",
+  "mode": "desktop",
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "id": "C1",
+      "name": "Item 360° drawer: Esc · X · backdrop",
+      "ok": true,
+      "ms": 4807,
+      "detail": "esc 47ms · x 10ms · backdrop 43ms"
+    },
+    {
+      "id": "C2",
+      "name": "Customer form drawer (untouched, no dirty guard): Esc · X · backdrop",
+      "ok": true,
+      "ms": 3676,
+      "detail": "esc 305ms · x 307ms · backdrop 201ms"
+    },
+    {
+      "id": "C3",
+      "name": "Dirty form: Esc / X / backdrop open the discard guard instead of losing work; Discard closes",
+      "ok": true,
+      "ms": 1213,
+      "detail": "guard shown · discard → closed in 314ms"
+    },
+    {
+      "id": "C4",
+      "name": "AI assistant modal: Esc · X · backdrop",
+      "ok": true,
+      "ms": 2317,
+      "detail": "esc 5ms · x 4ms · backdrop 17ms"
+    },
+    {
+      "id": "C5",
+      "name": "Windowed modal (KPI quick view): Esc · X · backdrop",
+      "ok": true,
+      "ms": 2662,
+      "detail": "esc 309ms · x 5ms · backdrop 38ms"
+    },
+    {
+      "id": "C6",
+      "name": "Windowed modal (How it works guide): Esc · X · backdrop",
+      "ok": true,
+      "ms": 3456,
+      "detail": "esc 307ms · x 299ms · backdrop 296ms"
+    },
+    {
+      "id": "C7",
+      "name": "Confirm dialog: Esc · backdrop · Cancel",
+      "ok": true,
+      "ms": 2155,
+      "detail": "esc 189ms · backdrop 187ms · cancel 219ms"
+    },
+    {
+      "id": "C8",
+      "name": "Custom select listbox: Esc · click outside",
+      "ok": true,
+      "ms": 909,
+      "detail": "esc 3ms · outside 9ms"
+    },
+    {
+      "id": "C9",
+      "name": "Context menu: Esc · click outside (after the 80 ms open guard)",
+      "ok": true,
+      "ms": 1272,
+      "detail": "esc 4ms · outside 16ms"
+    },
+    {
+      "id": "C10",
+      "name": "Command palette: Esc · click outside",
+      "ok": true,
+      "ms": 1184,
+      "detail": "esc 3ms · outside 7ms"
+    },
+    {
+      "id": "C11",
+      "name": "Notification centre (controlled popover): Esc · click outside · bell toggles",
+      "ok": true,
+      "ms": 1943,
+      "detail": "esc 198ms · outside 131ms · bell again 194ms"
+    },
+    {
+      "id": "C12",
+      "name": "Image lightbox: Esc · X",
+      "ok": true,
+      "ms": 1781,
+      "detail": "esc 11ms · x 4ms"
+    },
+    {
+      "id": "C13",
+      "name": "Payment modal: Esc · X · backdrop (shop opened first)",
+      "ok": true,
+      "ms": 13404,
+      "detail": "esc 319ms · x 307ms · backdrop 313ms"
+    },
+    {
+      "id": "C14",
+      "name": "POS price-check window: Esc · X · backdrop",
+      "ok": true,
+      "ms": 3179,
+      "detail": "esc 250ms · x 320ms · backdrop 221ms"
+    },
+    {
+      "id": "C16",
+      "name": "Slow motion (speed 20 %, drawer 2000 ms) never makes closing slower than the configured maximum; invalid timing input falls back safely",
+      "ok": true,
+      "ms": 4343,
+      "detail": "ceiling 2000ms · drawer closed in 813ms · invalid input → 0ms"
+    },
+    {
+      "id": "C17",
+      "name": "Motion studio demo overlays can be dismissed and replayed",
+      "ok": true,
+      "ms": 1770,
+      "detail": "demo modal closed 305ms · demo drawer closed 298ms · replay restored both"
+    },
+    {
+      "id": "C18",
+      "name": "A stray transparent layer over the backdrop cannot defeat empty-space closing (the dismiss layer closes the top drawer)",
+      "ok": true,
+      "ms": 1022,
+      "detail": "click landed on the cover · drawer still closed in 40ms"
+    },
+    {
+      "id": "C19",
+      "name": "Phone: a drawer leaves a tappable strip (tap closes) and swipes shut toward its edge",
+      "ok": true,
+      "ms": 0,
+      "detail": "phone-only check"
+    },
+    {
+      "id": "Z0",
+      "name": "Dismiss registry is empty once everything is closed (no leaked outside-click registrations)",
+      "ok": true,
+      "ms": 611,
+      "detail": "count 0"
+    },
+    {
+      "id": "Z1",
+      "name": "No uncaught page errors during the close audit",
+      "ok": true,
+      "ms": 0,
+      "detail": "clean"
+    }
+  ]
+}

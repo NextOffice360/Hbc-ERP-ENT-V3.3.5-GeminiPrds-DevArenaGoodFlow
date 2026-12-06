@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-02T00:25:37.245Z",
+  "base": "http://localhost:4174",
+  "mode": "phone",
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "id": "C1",
+      "name": "Item 360° drawer: Esc · X · backdrop",
+      "ok": true,
+      "ms": 3739,
+      "detail": "esc 5ms · x 4ms · backdrop 11ms"
+    },
+    {
+      "id": "C2",
+      "name": "Customer form drawer (untouched, no dirty guard): Esc · X · backdrop",
+      "ok": true,
+      "ms": 3165,
+      "detail": "esc 239ms · x 291ms · backdrop 297ms"
+    },
+    {
+      "id": "C3",
+      "name": "Dirty form: Esc / X / backdrop open the discard guard instead of losing work; Discard closes",
+      "ok": true,
+      "ms": 1085,
+      "detail": "guard shown · discard → closed in 292ms"
+    },
+    {
+      "id": "C4",
+      "name": "AI assistant modal: Esc · X · backdrop",
+      "ok": true,
+      "ms": 2056,
+      "detail": "esc 3ms · x 3ms · backdrop 2ms"
+    },
+    {
+      "id": "C5",
+      "name": "Windowed modal (KPI quick view): Esc · X · backdrop",
+      "ok": true,
+      "ms": 1234,
+      "detail": "esc 295ms · backdrop 7ms"
+    },
+    {
+      "id": "C6",
+      "name": "Windowed modal (How it works guide): Esc · X · backdrop",
+      "ok": true,
+      "ms": 2885,
+      "detail": "esc 295ms · x 293ms · backdrop 291ms"
+    },
+    {
+      "id": "C7",
+      "name": "Confirm dialog: Esc · backdrop · Cancel",
+      "ok": true,
+      "ms": 2531,
+      "detail": "esc 190ms · backdrop 187ms · cancel 185ms"
+    },
+    {
+      "id": "C8",
+      "name": "Custom select listbox: Esc · click outside",
+      "ok": true,
+      "ms": 985,
+      "detail": "esc 9ms · outside 3ms"
+    },
+    {
+      "id": "C13",
+      "name": "Payment modal: Esc · X · backdrop (shop opened first)",
+      "ok": true,
+      "ms": 16137,
+      "detail": "esc 218ms · x 299ms · backdrop 311ms"
+    },
+    {
+      "id": "C14",
+      "name": "POS price-check window: Esc · X · backdrop",
+      "ok": true,
+      "ms": 2943,
+      "detail": "esc 309ms · x 301ms · backdrop 202ms"
+    },
+    {
+      "id": "C15",
+      "name": "Phone: navigation drawer Esc · backdrop tap · X; POS cart sheet closes on backdrop tap",
+      "ok": true,
+      "ms": 3323,
+      "detail": "drawer esc 298ms · tap 297ms · x 294ms · cart sheet tap 3ms · cart sheet esc 4ms"
+    },
+    {
+      "id": "C16",
+      "name": "Slow motion (speed 20 %, drawer 2000 ms) never makes closing slower than the configured maximum; invalid timing input falls back safely",
+      "ok": true,
+      "ms": 0,
+      "detail": "desktop-only check"
+    },
+    {
+      "id": "C17",
+      "name": "Motion studio demo overlays can be dismissed and replayed",
+      "ok": true,
+      "ms": 0,
+      "detail": "desktop-only check"
+    },
+    {
+      "id": "C18",
+      "name": "A stray transparent layer over the backdrop cannot defeat empty-space closing (the dismiss layer closes the top drawer)",
+      "ok": true,
+      "ms": 0,
+      "detail": "desktop-only check"
+    },
+    {
+      "id": "C19",
+      "name": "Phone: a drawer leaves a tappable strip (tap closes) and swipes shut toward its edge",
+      "ok": true,
+      "ms": 1804,
+      "detail": "strip 32px · tap 9ms · swipe 3ms"
+    },
+    {
+      "id": "Z0",
+      "name": "Dismiss registry is empty once everything is closed (no leaked outside-click registrations)",
+      "ok": true,
+      "ms": 610,
+      "detail": "count 0"
+    },
+    {
+      "id": "Z1",
+      "name": "No uncaught page errors during the close audit",
+      "ok": true,
+      "ms": 0,
+      "detail": "clean"
+    }
+  ]
+}

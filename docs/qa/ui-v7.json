@@ -1,0 +1,78 @@
+{
+  "ts": "2026-12-03T01:13:03.778Z",
+  "base": "http://localhost:4174",
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "id": "T1",
+      "name": "DataAwareTable: Configurable sticky headers stay fixed at top=0 during scroll, togglable in table menu",
+      "ok": true,
+      "ms": 2199,
+      "detail": "sticky top 0 (zIndex 35) -> unfreeze (sticky) -> restored sticky"
+    },
+    {
+      "id": "T2",
+      "name": "DataAwareTable: Freeze columns menu option pins leading columns with proper left offsets and zIndex",
+      "ok": true,
+      "ms": 1527,
+      "detail": "19 columns pinned -> unfreeze all successful"
+    },
+    {
+      "id": "T3",
+      "name": "DataAwareTable: Select all checkbox selects all rows, displays BulkBar, and Clear (Esc) properly clears controlled parent state",
+      "ok": true,
+      "ms": 1108,
+      "detail": "select-all active (\"445\nselected\nΣ Available\n24,30\") -> Clear clears parent state completely"
+    },
+    {
+      "id": "T4",
+      "name": "DataAwareTable: Multi-row range selection via Shift+click on checkboxes selects range seamlessly",
+      "ok": true,
+      "ms": 1075,
+      "detail": "Shift+click selected 4 rows in range -> Esc cleared"
+    },
+    {
+      "id": "T5",
+      "name": "DataAwareTable: Expand all rows and collapse all rows from table menu works smoothly",
+      "ok": true,
+      "ms": 1756,
+      "detail": "Expanded 14 rows -> collapsed all back to 0"
+    },
+    {
+      "id": "I1",
+      "name": "BrandIcons: Authentic colorful SVGs for WhatsApp (#25D366), Email (#EF4444), Print (#6366F1), Share (#8B5CF6)",
+      "ok": true,
+      "ms": 1448,
+      "detail": "WhatsApp #25D366 circle fill · Email gradient · Share purple gradient"
+    },
+    {
+      "id": "P1",
+      "name": "POS Multi-Cart: Tabbed simultaneous carts allow serving multiple customers side by side without state bleeding",
+      "ok": true,
+      "ms": 4527,
+      "detail": "Cart 1 (1 lines) and Cart 2 (1 lines) fully isolated · tab switching preserved state · closed cleanly"
+    },
+    {
+      "id": "P2",
+      "name": "POS Batch Invoicing: Creates separate sequential invoices with independent payment collection and ledger updates for multiple customers",
+      "ok": true,
+      "ms": 8260,
+      "detail": "Generated 2 unique invoices: [INV-00207, INV-00208] · distinct customer accounts & payments · cart cleared"
+    },
+    {
+      "id": "S1",
+      "name": "Smooth Dragging/Resizing: Transitions disabled during active drag/resize to eliminate stutter/jerk",
+      "ok": true,
+      "ms": 1046,
+      "detail": "dragging-smooth active during drag: transition duration 0s / none · zero stutter"
+    },
+    {
+      "id": "Z1",
+      "name": "No uncaught page errors across RAW-20 suite",
+      "ok": true,
+      "ms": 0,
+      "detail": "clean"
+    }
+  ]
+}
