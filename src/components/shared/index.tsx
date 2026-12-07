@@ -134,34 +134,38 @@ async function erpResetBlockPref(key: string) { const { db } = await import('@/s
 
 /* ───────── Misc ───────── */
 export function SectionTitle({ title, sub, right, className }: { title: ReactNode; sub?: ReactNode; right?: ReactNode; className?: string }) { return <div className={cx('flex items-start gap-3 flex-wrap', className)}><div className="min-w-0 flex-1"><h1 className="text-lg font-semibold tracking-tight leading-tight">{title}</h1>{sub && <p className="text-xs text-muted mt-0.5 line-clamp-2 md:line-clamp-none">{sub}</p>}</div>{right && <div className="flex items-center gap-2 flex-wrap">{right}</div>}</div> }
-export function Page({ children, className, title, sub, right, testId, help, ai }: { children: ReactNode; className?: string; title?: ReactNode; sub?: ReactNode; right?: ReactNode; testId?: string; /** Guide id from i18n/help.ts → “How it works” button. */ help?: string; /** Context for the AI assistant button (RAW-16 §9). */ ai?: AiContext }) {
+export function Page({ children, className, title, sub, right, testId, help, ai, kpiCards }: { children: ReactNode; className?: string; title?: ReactNode; sub?: ReactNode; right?: ReactNode; testId?: string; /** Guide id from i18n/help.ts → “How it works” button. */ help?: string; /** Context for the AI assistant button (RAW-16 §9). */ ai?: AiContext; /** Top summary KPI cards collapsed together with the header. */ kpiCards?: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)
   return (
     <div className={cx('flex-1 min-h-0 flex flex-col gap-[var(--hbc-gap)] p-[calc(var(--hbc-page-pad)*0.75)] md:p-[var(--hbc-page-pad)] overflow-y-auto', className)} data-testid={testId}>
       {title && (
-        <div className="shrink-0">
+        <div className="shrink-0 flex flex-col gap-2 border-b border-line/40 pb-2">
           <SectionTitle
             title={title}
             sub={!collapsed ? sub : undefined}
             right={
               <>
-                {sub && (
-                  <button
-                    type="button"
-                    onClick={() => setCollapsed(!collapsed)}
-                    className="btn btn-ghost btn-icon-sm text-muted hover:text-ink"
-                    title={collapsed ? 'Expand page header description' : 'Collapse page header'}
-                    aria-label={collapsed ? 'Expand header' : 'Collapse header'}
-                  >
-                    <ChevronDown size={14} className={cx('transition-transform', collapsed && '-rotate-90 rtl:rotate-90')} />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setCollapsed(!collapsed)}
+                  className="btn btn-ghost btn-icon-sm text-muted hover:text-ink cursor-pointer"
+                  title={collapsed ? 'Expand header & summary metrics' : 'Collapse header & summary metrics'}
+                  aria-label={collapsed ? 'Expand header' : 'Collapse header'}
+                  data-testid="page-header-collapse-toggle"
+                >
+                  <ChevronDown size={14} className={cx('transition-transform duration-200', collapsed && '-rotate-90 rtl:rotate-90')} />
+                </button>
                 {help && <HelpButton guide={help} />}
                 {ai && <AiAssistButton context={ai} testId={`ai-${testId ?? 'page'}`} />}
                 {right}
               </>
             }
           />
+          {!collapsed && kpiCards && (
+            <div className="animate-in fade-in duration-200" data-testid="page-kpi-cards">
+              {kpiCards}
+            </div>
+          )}
         </div>
       )}
       {children}

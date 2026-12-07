@@ -242,43 +242,44 @@ export default function AuditLog({ params }: { params: Record<string, string> })
         </div>
       }
       testId="audit"
+      kpiCards={
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <KpiStatCard
+            compact
+            label="Open Shop Shifts"
+            value={<Num>{openShifts.length}</Num>}
+            tone={openShifts.length > 0 ? 'success' : 'warning'}
+            onClick={() => setTab('dashboard')}
+          />
+          <KpiStatCard
+            compact
+            label="Working Employees"
+            value={<Num>{activeEmployees.length}</Num>}
+            tone="primary"
+            onClick={() => setTab('dashboard')}
+          />
+          <KpiStatCard
+            compact
+            label="Blocked Operations"
+            value={<Num>{blockedEvents.length}</Num>}
+            tone={blockedEvents.length > 0 ? 'danger' : 'neutral'}
+            onClick={() => {
+              setResultFilter('blocked')
+              setTab('events')
+            }}
+          />
+          <KpiStatCard
+            compact
+            label="Total Audit Events"
+            value={<Num>{rows.length}</Num>}
+            onClick={() => {
+              setResultFilter('all')
+              setTab('events')
+            }}
+          />
+        </div>
+      }
     >
-      {/* Top Level Activity KPIs */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-        <KpiStatCard
-          compact
-          label="Open Shop Shifts"
-          value={<Num>{openShifts.length}</Num>}
-          tone={openShifts.length > 0 ? 'success' : 'warning'}
-          onClick={() => setTab('dashboard')}
-        />
-        <KpiStatCard
-          compact
-          label="Working Employees"
-          value={<Num>{activeEmployees.length}</Num>}
-          tone="primary"
-          onClick={() => setTab('dashboard')}
-        />
-        <KpiStatCard
-          compact
-          label="Blocked Operations"
-          value={<Num>{blockedEvents.length}</Num>}
-          tone={blockedEvents.length > 0 ? 'danger' : 'neutral'}
-          onClick={() => {
-            setResultFilter('blocked')
-            setTab('events')
-          }}
-        />
-        <KpiStatCard
-          compact
-          label="Total Audit Events"
-          value={<Num>{rows.length}</Num>}
-          onClick={() => {
-            setResultFilter('all')
-            setTab('events')
-          }}
-        />
-      </div>
 
       <Tabs
         active={tab}

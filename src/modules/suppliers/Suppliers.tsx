@@ -31,8 +31,20 @@ export default function Suppliers({ params }: { params: Record<string, string> }
     { accessorKey: 'ntn', header: 'NTN', size: 110, meta: { defaultHidden: true, csv: { text: true } } },
   ], [t, pos, bills])
   return (
-    <Page title={t('nav.suppliers')} sub={`${suppliers.length} suppliers · payable ${fmtPKR(suppliers.reduce((a, s) => a + s.payable, 0))} · 3-way match on bills`} right={<button type="button" onClick={() => setForm({ open: true })} className="btn btn-primary btn-sm" disabled={!erp.can('suppliers.edit')}><Plus size={14} /> New supplier</button>} testId="suppliers">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2"><KpiStatCard compact label="Total payable" value={<Num>{fmtPKR(suppliers.reduce((a, s) => a + s.payable, 0))}</Num>} tone="warning" hidden={hidden('supplierPayable')} onClick={() => setFilter('payable')} /><KpiStatCard compact label="Open POs" value={<Num>{pos.filter((p) => ['sent', 'accepted', 'partial'].includes(p.status)).length}</Num>} /><KpiStatCard compact label="Disputed bills" value={<Num>{bills.filter((b) => b.status === 'disputed').length}</Num>} tone="danger" onClick={() => setFilter('disputed')} /><KpiStatCard compact label="Unmatched bills" value={<Num>{bills.filter((b) => b.status === 'unmatched').length}</Num>} /></div>
+    <Page
+      title={t('nav.suppliers')}
+      sub={`${suppliers.length} suppliers · payable ${fmtPKR(suppliers.reduce((a, s) => a + s.payable, 0))} · 3-way match on bills`}
+      right={<button type="button" onClick={() => setForm({ open: true })} className="btn btn-primary btn-sm" disabled={!erp.can('suppliers.edit')}><Plus size={14} /> New supplier</button>}
+      testId="suppliers"
+      kpiCards={
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <KpiStatCard compact label="Total payable" value={<Num>{fmtPKR(suppliers.reduce((a, s) => a + s.payable, 0))}</Num>} tone="warning" hidden={hidden('supplierPayable')} onClick={() => setFilter('payable')} />
+          <KpiStatCard compact label="Open POs" value={<Num>{pos.filter((p) => ['sent', 'accepted', 'partial'].includes(p.status)).length}</Num>} />
+          <KpiStatCard compact label="Disputed bills" value={<Num>{bills.filter((b) => b.status === 'disputed').length}</Num>} tone="danger" onClick={() => setFilter('disputed')} />
+          <KpiStatCard compact label="Unmatched bills" value={<Num>{bills.filter((b) => b.status === 'unmatched').length}</Num>} />
+        </div>
+      }
+    >
       <div className="flex gap-2 flex-wrap">{(['all', 'payable', 'disputed', 'inactive'] as const).map((f) => <Pill key={f} label={f} value={f === 'all' ? suppliers.length : f === 'payable' ? suppliers.filter((s) => s.payable > 0).length : f === 'disputed' ? new Set(bills.filter((b) => b.status === 'disputed').map((b) => b.supplierId)).size : suppliers.filter((s) => s.status === 'inactive').length} active={filter === f} onClick={() => setFilter(f)} />)}</div>
       <DataAwareTable<Supplier> tableId="suppliers" data={rows} columns={columns} getRowId={(s) => s.id} isColumnHidden={hidden} maxHeight="calc(100vh - 330px)" exportFileName="suppliers" onRowClick={(s) => openDrawer('supplier', { id: s.id })} rowActions={(s) => [{ label: 'Open', icon: <Eye size={14} />, onClick: () => openDrawer('supplier', { id: s.id }) }, { label: 'Edit', onClick: () => setForm({ open: true, id: s.id }), disabled: !erp.can('suppliers.edit') }, { label: 'New PO', onClick: () => openDrawer('supplier', { id: s.id, tab: 'pos' }) }]} />
       <SupplierForm open={form.open} id={form.id} onClose={() => setForm({ open: false })} />

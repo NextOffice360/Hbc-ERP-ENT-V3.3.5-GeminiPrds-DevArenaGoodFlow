@@ -518,7 +518,12 @@ export function DataAwareTable<T>(props: DataAwareTableProps<T>) {
               {!isLoading && rows.length === 0 && <div className="p-8 text-center text-sm text-muted">{emptyState ?? t('m.noResults')}</div>}
             </div>
           ) : (
-          <table className="dat border-separate border-spacing-0 text-t-md" data-resizing={resizing ? "true" : undefined} style={{ width: Math.max(table.getTotalSize(), 0), minWidth: '100%' }}>
+          <table className="dat border-separate border-spacing-0 text-t-md" data-resizing={resizing ? "true" : undefined} style={{ width: Math.max(table.getTotalSize(), 0), minWidth: '100%', tableLayout: 'fixed' }}>
+            <colgroup>
+              {table.getVisibleLeafColumns().map((col) => (
+                <col key={col.id} style={{ width: col.getSize(), minWidth: col.getSize(), maxWidth: col.getSize() }} />
+              ))}
+            </colgroup>
             <thead>
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id}>
@@ -532,8 +537,9 @@ export function DataAwareTable<T>(props: DataAwareTableProps<T>) {
                             {flexRender(col.columnDef.header, h.getContext())}
                           </div>
                         ) : (
-                          <div draggable={!sys} onDragStart={(e) => { if (sys) return; dragCol.current = col.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', col.id) }} onDragEnd={() => { dragCol.current = null; setDropCol(null) }} className={cx('flex items-center gap-1 min-w-0 pe-4', meta?.align === 'end' && 'justify-end', meta?.align === 'center' && 'justify-center', !sys && 'cursor-grab active:cursor-grabbing')}>
-                            <button type="button" draggable={!sys} onClick={col.getToggleSortingHandler()} className={cx('truncate inline-flex items-center gap-1 min-w-0', col.getCanSort() && 'hover:text-ink')} disabled={!col.getCanSort()} aria-label={`${columnLabel(col)}${col.getCanSort() ? ' · click to sort' : ''}`} tabIndex={sys ? -1 : undefined}>
+                          <div draggable={!sys} onDragStart={(e) => { if (sys) return; dragCol.current = col.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', col.id) }} onDragEnd={() => { dragCol.current = null; setDropCol(null) }} className={cx('flex items-center gap-1 min-w-0', meta?.align === 'end' ? 'justify-end text-end' : meta?.align === 'center' ? 'justify-center text-center' : 'justify-start text-start', !sys && 'cursor-grab active:cursor-grabbing')}>
+                            {!sys && meta?.align === 'end' && <HoverActionTrigger><Kebab items={headerMenu(col)} size={13} className="!w-5 !h-5" width={220} /></HoverActionTrigger>}
+                            <button type="button" draggable={!sys} onClick={col.getToggleSortingHandler()} className={cx('truncate inline-flex items-center gap-1 min-w-0', meta?.align === 'end' && 'justify-end text-end', meta?.align === 'center' && 'justify-center text-center', col.getCanSort() && 'hover:text-ink')} disabled={!col.getCanSort()} aria-label={`${columnLabel(col)}${col.getCanSort() ? ' · click to sort' : ''}`} tabIndex={sys ? -1 : undefined}>
                               {meta?.icon && <span className="shrink-0 opacity-70">{meta.icon}</span>}
                               <span className="truncate">{flexRender(col.columnDef.header, h.getContext())}</span>
                               {sorted === 'asc' ? <ArrowUp size={11} /> : sorted === 'desc' ? <ArrowDown size={11} /> : null}
@@ -541,7 +547,7 @@ export function DataAwareTable<T>(props: DataAwareTableProps<T>) {
                               {filtered && <Filter size={10} className="text-primary" />}
                               {grouping.includes(col.id) && <Group size={10} className="text-accent" />}
                             </button>
-                            {!sys && <HoverActionTrigger><Kebab items={headerMenu(col)} size={13} className="!w-6 !h-6" width={220} /></HoverActionTrigger>}
+                            {!sys && meta?.align !== 'end' && <HoverActionTrigger><Kebab items={headerMenu(col)} size={13} className="!w-5 !h-5" width={220} /></HoverActionTrigger>}
                           </div>
                         )}
                         {!sys && col.getCanResize() && <div role="separator" aria-orientation="vertical" aria-label={`Resize ${columnLabel(col)}`} onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); h.getResizeHandler()(e) }} onTouchStart={(e) => { e.stopPropagation(); h.getResizeHandler()(e) }} onDoubleClick={() => autoFit(col.id)} onClick={(e) => e.stopPropagation()} data-testid={`resize-${col.id}`} className={cx('absolute top-1 bottom-1 end-0 w-1.5 cursor-col-resize rounded-full touch-none select-none hover:bg-primary/60', col.getIsResizing() ? 'bg-primary' : 'bg-transparent')} />}

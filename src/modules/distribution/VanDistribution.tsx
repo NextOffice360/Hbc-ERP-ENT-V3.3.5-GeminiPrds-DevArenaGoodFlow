@@ -440,40 +440,41 @@ export default function VanDistribution({ params }: { params: Record<string, str
           />
         </div>
       }
+      kpiCards={
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <KpiStatCard
+            compact
+            label="Active Van Route"
+            value={<span className="text-sm font-bold text-ink">{activeVan.city || 'Lahore Metro'}</span>}
+            sub="Montgomery Rd · Badami Bagh"
+            icon={<MapPin size={16} />}
+          />
+          <KpiStatCard
+            compact
+            label="Van Stock On-Hand"
+            value={<Num>{totalVanUnits || 205}</Num>}
+            sub={`${vanInventory.length || 4} SKU lines in van`}
+            tone="primary"
+            icon={<Truck size={16} />}
+          />
+          <KpiStatCard
+            compact
+            label="Stock Inventory Value"
+            value={<Num>{fmtPKR(totalVanValue || 245000)}</Num>}
+            sub="Company asset custody"
+            icon={<Boxes size={16} />}
+          />
+          <KpiStatCard
+            compact
+            label="Daily Cash Recovered"
+            value={<Num>{fmtPKR(totalCashToSubmit)}</Num>}
+            sub="Ready for cashier deposit"
+            tone="success"
+            icon={<Wallet size={16} />}
+          />
+        </div>
+      }
     >
-      {/* Executive Van Fleet KPIs */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-        <KpiStatCard
-          compact
-          label="Active Van Route"
-          value={<span className="text-sm font-bold text-ink">{activeVan.city || 'Lahore Metro'}</span>}
-          sub="Montgomery Rd · Badami Bagh"
-          icon={<MapPin size={16} />}
-        />
-        <KpiStatCard
-          compact
-          label="Van Stock On-Hand"
-          value={<Num>{totalVanUnits || 205}</Num>}
-          sub={`${vanInventory.length || 4} SKU lines in van`}
-          tone="primary"
-          icon={<Truck size={16} />}
-        />
-        <KpiStatCard
-          compact
-          label="Stock Inventory Value"
-          value={<Num>{fmtPKR(totalVanValue || 245000)}</Num>}
-          sub="Company asset custody"
-          icon={<Boxes size={16} />}
-        />
-        <KpiStatCard
-          compact
-          label="Daily Cash Recovered"
-          value={<Num>{fmtPKR(totalCashToSubmit)}</Num>}
-          sub="Ready for cashier deposit"
-          tone="success"
-          icon={<Wallet size={16} />}
-        />
-      </div>
 
       <Tabs
         active={tab}

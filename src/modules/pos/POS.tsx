@@ -216,8 +216,18 @@ export default function POS({ params }: { params: Record<string, string> }) {
     { divider: true, label: '' }, { label: 'Price check', icon: <ScanSearch size={13} />, onClick: () => setPeek(p) }, { label: 'Alternatives', icon: <Repeat size={13} />, onClick: () => setAlt(p) }, { label: 'Item 360°', onClick: () => openDrawer('item360', { sku: p.sku }) },
     { divider: true, label: '' }, { label: (policies.pos.quickKeys[branchId] ?? []).includes(p.sku) ? 'Unpin from quick keys' : 'Pin to quick keys', icon: <Pin size={13} />, disabled: !canPin, sub: canPin ? undefined : 'Owner / Manager', onClick: () => void pinSku(p.sku) },
   ]
-  const stockOf = (p: Product) => p.stock[branchId] ?? 0
-  const stockBadge = (p: Product): ReactNode => { const s = stockOf(p); const total = Object.values(p.stock).reduce((a, b) => a + b, 0); return s <= 0 ? <StatusBadge status="critical" size="xs" icon={false}>out{total > 0 ? ` · ${total} elsewhere` : ''}</StatusBadge> : s <= (p.reorderLevel || policies.inventory.lowStockThreshold) ? <StatusBadge status="warning" size="xs" icon={false}>only {s}</StatusBadge> : <Num className="text-2xs text-muted">{s}{total !== s ? `/${total}` : ''}</Num> }
+  const stockOf = (p: Product) => p.stock?.[branchId] ?? 0
+  const stockBadge = (p: Product): ReactNode => {
+    const s = stockOf(p)
+    const total = Object.values(p.stock || {}).reduce((a, b) => a + b, 0)
+    return s <= 0 ? (
+      <StatusBadge status="critical" size="xs" icon={false}>out{total > 0 ? ` · ${total} elsewhere` : ''}</StatusBadge>
+    ) : s <= (p.reorderLevel || policies.inventory.lowStockThreshold) ? (
+      <StatusBadge status="warning" size="xs" icon={false}>only {s}</StatusBadge>
+    ) : (
+      <Num className="text-2xs text-muted">{s}{total !== s ? `/${total}` : ''}</Num>
+    )
+  }
 
   const CartPanel = (
     <div className="flex flex-col h-full min-h-0" data-testid="pos-cart">
@@ -371,19 +381,91 @@ export default function POS({ params }: { params: Record<string, string> }) {
   const tile = (p: Product) => {
     const s = stockOf(p)
     if (view === 'list') return (
-      <div key={p.sku} role="button" tabIndex={0} data-testid="pos-product" onClick={() => addProduct(p)} onKeyDown={(e) => { if (e.key === 'Enter') addProduct(p) }} onContextMenu={(e) => openContextMenu(e, tileMenu(p), p.name)} className={cx('card px-2 py-1.5 flex items-center gap-2 hover:border-primary/50 cursor-pointer hr-parent min-w-0 overflow-hidden', s <= 0 && showStock && 'opacity-80')}>
-        {policies.pos.showThumbnails && <ZoomableImage src={primaryImage(p)} images={p.images} size={36} title={p.name} rounded="rounded" />}
-        <span className="flex-1 min-w-0"><span className="block text-sm truncate">{p.name}</span><span className="text-2xs text-muted num truncate">{[ti.sku !== false ? p.sku : null, ti.rack !== false ? p.rack || '—' : null, ti.brand !== false && p.brand ? p.brand : null, ti.lastSold !== false && customer?.lastSold[p.sku] ? `last ${fmtPKR(customer.lastSold[p.sku]!)}` : null].filter(Boolean).join(' · ')}</span></span>
-        {showStock && ti.stock !== false && stockBadge(p)}{ti.price !== false && <PKR value={p.retail} className="text-sm font-semibold w-24 text-end" />}
-        <span className="hr flex items-center gap-0.5"><button type="button" onClick={(e) => { e.stopPropagation(); setPeek(p) }} className="btn btn-ghost btn-icon-sm" aria-label="Price check"><ScanSearch size={13} /></button>{s <= 0 && <button type="button" onClick={(e) => { e.stopPropagation(); setAlt(p) }} className="btn btn-ghost btn-icon-sm" aria-label="Alternatives"><Repeat size={13} /></button>}</span>
-      </div>)
+      <div
+        key={p.sku}
+        role="button"
+        tabIndex={0}
+        data-testid="pos-product"
+        onClick={() => addProduct(p)}
+        onKeyDown={(e) => { if (e.key === 'Enter') addProduct(p) }}
+        onContextMenu={(e) => openContextMenu(e, tileMenu(p), p.name)}
+        className={cx(
+          'card p-2 flex items-center gap-2.5 hover:border-primary/50 cursor-pointer hr-parent min-w-0 transition-colors border shadow-2xs rounded-hbc-sm',
+          s <= 0 && showStock && 'opacity-80'
+        )}
+      >
+        {policies.pos.showThumbnails && (
+          <div className="w-10 h-10 rounded-hbc-sm overflow-hidden shrink-0 bg-surface-2 border border-line/60">
+            <img src={primaryImage(p)} alt="" className="w-full h-full object-cover" loading="lazy" />
+          </div>
+        )}
+        <div className="flex-1 min-w-0 flex flex-col justify-center">
+          <div className="font-semibold text-xs text-ink truncate" title={p.name}>
+            {p.name}
+          </div>
+          <div className="text-3xs text-muted font-mono truncate mt-0.5 flex items-center gap-1.5">
+            <span className="text-primary font-bold">{p.sku}</span>
+            {p.rack && <span>· Rack {p.rack}</span>}
+            {p.brand && <span>· {p.brand}</span>}
+            {customer?.lastSold?.[p.sku] && <span>· last {fmtPKR(customer.lastSold[p.sku]!)}</span>}
+          </div>
+        </div>
+        <div className="shrink-0 flex items-center gap-2">
+          {showStock && ti.stock !== false && stockBadge(p)}
+          {ti.price !== false && (
+            <span className="w-24 text-end font-bold text-xs num text-ink font-mono">
+              {fmtPKR(p.retail)}
+            </span>
+          )}
+        </div>
+        <div className="hr flex items-center gap-0.5 shrink-0">
+          <button type="button" onClick={(e) => { e.stopPropagation(); setPeek(p) }} className="btn btn-ghost btn-icon-sm" aria-label="Price check">
+            <ScanSearch size={13} />
+          </button>
+          {s <= 0 && (
+            <button type="button" onClick={(e) => { e.stopPropagation(); setAlt(p) }} className="btn btn-ghost btn-icon-sm" aria-label="Alternatives">
+              <Repeat size={13} />
+            </button>
+          )}
+        </div>
+      </div>
+    )
+
     return (
-      <div key={p.sku} role="button" tabIndex={0} data-testid="pos-product" onClick={() => addProduct(p)} onKeyDown={(e) => { if (e.key === 'Enter') addProduct(p) }} onContextMenu={(e) => openContextMenu(e, tileMenu(p), p.name)} className={cx('card text-start flex flex-col gap-1 hover:border-primary/50 transition-colors cursor-pointer hr-parent relative min-w-0 overflow-hidden', policies.pos.tileDensity === 'compact' ? 'p-1.5 min-h-[72px]' : 'p-2 min-h-[96px]', s <= 0 && showStock && 'opacity-80')} data-density={policies.pos.tileDensity ?? 'comfortable'}>
-        <span className="flex items-start gap-2">{policies.pos.showThumbnails && <ZoomableImage src={primaryImage(p)} images={p.images} size={policies.pos.tileDensity === 'compact' ? 28 : 40} title={p.name} rounded="rounded" />}<span className="text-xs leading-snug line-clamp-2 min-h-[2.4em] flex-1">{p.name}</span></span>
-        <span className="flex items-center justify-between gap-1 mt-auto flex-wrap min-w-0">{ti.price !== false && <PKR value={p.retail} className="text-sm font-semibold" />}{showStock && ti.stock !== false && stockBadge(p)}</span>
-        {(ti.sku !== false || ti.rack !== false || ti.brand || ti.lastSold !== false) && <span className="text-2xs text-muted num truncate">{[ti.sku !== false ? p.sku : null, ti.rack !== false ? p.rack || '—' : null, ti.brand && p.brand ? p.brand : null, ti.lastSold !== false && customer?.lastSold[p.sku] ? `last ${fmtPKR(customer.lastSold[p.sku]!)}` : null].filter(Boolean).join(' · ')}</span>}
-        <span className="hr absolute top-1 end-1 flex gap-0.5"><button type="button" onClick={(e) => { e.stopPropagation(); setPeek(p) }} className="btn btn-icon-sm bg-surface/90 border border-line" aria-label="Price check"><ScanSearch size={12} /></button>{s <= 0 && <button type="button" onClick={(e) => { e.stopPropagation(); setAlt(p) }} className="btn btn-icon-sm bg-surface/90 border border-line" aria-label="Alternatives"><Repeat size={12} /></button>}</span>
-      </div>)
+      <div
+        key={p.sku}
+        role="button"
+        tabIndex={0}
+        data-testid="pos-product"
+        onClick={() => addProduct(p)}
+        onKeyDown={(e) => { if (e.key === 'Enter') addProduct(p) }}
+        onContextMenu={(e) => openContextMenu(e, tileMenu(p), p.name)}
+        className={cx(
+          'card text-start flex flex-col gap-1 hover:border-primary/50 transition-colors cursor-pointer hr-parent relative min-w-0 overflow-hidden',
+          policies.pos.tileDensity === 'compact' ? 'p-1.5 min-h-[72px]' : 'p-2 min-h-[96px]',
+          s <= 0 && showStock && 'opacity-80'
+        )}
+        data-density={policies.pos.tileDensity ?? 'comfortable'}
+      >
+        <span className="flex items-start gap-2">
+          {policies.pos.showThumbnails && <ZoomableImage src={primaryImage(p)} images={p.images} size={policies.pos.tileDensity === 'compact' ? 28 : 40} title={p.name} rounded="rounded" />}
+          <span className="text-xs leading-snug line-clamp-2 min-h-[2.4em] flex-1">{p.name}</span>
+        </span>
+        <span className="flex items-center justify-between gap-1 mt-auto flex-wrap min-w-0">
+          {ti.price !== false && <PKR value={p.retail} className="text-sm font-semibold" />}
+          {showStock && ti.stock !== false && stockBadge(p)}
+        </span>
+        {(ti.sku !== false || ti.rack !== false || ti.brand || ti.lastSold !== false) && (
+          <span className="text-2xs text-muted num truncate">
+            {[ti.sku !== false ? p.sku : null, ti.rack !== false ? p.rack || '—' : null, ti.brand && p.brand ? p.brand : null, ti.lastSold !== false && customer?.lastSold?.[p.sku] ? `last ${fmtPKR(customer.lastSold[p.sku]!)}` : null].filter(Boolean).join(' · ')}
+          </span>
+        )}
+        <span className="hr absolute top-1 end-1 flex gap-0.5">
+          <button type="button" onClick={(e) => { e.stopPropagation(); setPeek(p) }} className="btn btn-icon-sm bg-surface/90 border border-line" aria-label="Price check"><ScanSearch size={12} /></button>
+          {s <= 0 && <button type="button" onClick={(e) => { e.stopPropagation(); setAlt(p) }} className="btn btn-icon-sm bg-surface/90 border border-line" aria-label="Alternatives"><Repeat size={12} /></button>}
+        </span>
+      </div>
+    )
   }
 
   return (

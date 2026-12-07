@@ -102,14 +102,16 @@ export default function Purchasing({ params }: { params: Record<string, string> 
         </button>
       }
       testId="purchasing"
+      kpiCards={
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+          <KpiStatCard compact label="Open POs" value={<Num>{pos.filter((p) => ['sent', 'accepted', 'partial'].includes(p.status)).length}</Num>} onClick={() => { setTab('pos'); setStatus('all') }} />
+          <KpiStatCard compact label="Overdue ETA" value={<Num>{overdue.length}</Num>} tone="danger" onClick={() => { setTab('pos'); setStatus('sent') }} />
+          <KpiStatCard compact label="Open demands" value={<Num>{openDemands.length}</Num>} tone="warning" onClick={() => setTab('reorder')} />
+          <KpiStatCard compact label="Short Items" value={<Num>{openShortages.length}</Num>} tone={openShortages.length > 0 ? 'danger' : 'neutral'} onClick={() => setTab('shortages')} />
+          <KpiStatCard compact label="On order value" value={<Num>{fmtPKR(pos.filter((p) => ['sent', 'accepted', 'partial'].includes(p.status)).reduce((a, p) => a + p.total, 0))}</Num>} hidden={hidden('cost')} />
+        </div>
+      }
     >
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
-        <KpiStatCard compact label="Open POs" value={<Num>{pos.filter((p) => ['sent', 'accepted', 'partial'].includes(p.status)).length}</Num>} onClick={() => { setTab('pos'); setStatus('all') }} />
-        <KpiStatCard compact label="Overdue ETA" value={<Num>{overdue.length}</Num>} tone="danger" onClick={() => { setTab('pos'); setStatus('sent') }} />
-        <KpiStatCard compact label="Open demands" value={<Num>{openDemands.length}</Num>} tone="warning" onClick={() => setTab('reorder')} />
-        <KpiStatCard compact label="Short Items" value={<Num>{openShortages.length}</Num>} tone={openShortages.length > 0 ? 'danger' : 'neutral'} onClick={() => setTab('shortages')} />
-        <KpiStatCard compact label="On order value" value={<Num>{fmtPKR(pos.filter((p) => ['sent', 'accepted', 'partial'].includes(p.status)).reduce((a, p) => a + p.total, 0))}</Num>} hidden={hidden('cost')} />
-      </div>
 
       <Tabs
         active={tab}

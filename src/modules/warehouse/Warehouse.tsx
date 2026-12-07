@@ -417,22 +417,23 @@ export default function Warehouse({ params }: { params?: Record<string, string> 
       title={t('nav.warehouse')}
       sub={`${bins.length} physical rack bins · central fulfillment engine · strict barcode verification · gated dispatch`}
       testId="warehouse"
+      kpiCards={
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {steps.map((s, i) => (
+            <KpiStatCard
+              key={s.id}
+              compact
+              label={`Stage ${i + 1}`}
+              value={s.label}
+              active={step === s.id}
+              onClick={() => setStep(s.id as Step)}
+              tone={step === s.id ? 'primary' : 'neutral'}
+              testId={`wh-step-${s.id}`}
+            />
+          ))}
+        </div>
+      }
     >
-      {/* 4-Stage Operational Pipeline KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-        {steps.map((s, i) => (
-          <KpiStatCard
-            key={s.id}
-            compact
-            label={`Stage ${i + 1}`}
-            value={s.label}
-            active={step === s.id}
-            onClick={() => setStep(s.id as Step)}
-            tone={step === s.id ? 'primary' : 'neutral'}
-            testId={`wh-step-${s.id}`}
-          />
-        ))}
-      </div>
       <Stepper steps={steps.map((s) => ({ id: s.id, label: s.label.split(' · ')[0]! }))} current={step} onStep={(id) => setStep(id as Step)} />
 
       {/* ───────── STAGE 1: PROFESSIONAL TWO-COLUMN SPLIT VERIFICATION FLOOR ───────── */}
